@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokkey hero · glass lens prototype</title>
+<style>
+@font-face{font-family:'HV Inter';src:url(../assets/hvfonts/inter-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'HV Inter';src:url(../assets/hvfonts/inter-600.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'HV Inter';src:url(../assets/hvfonts/inter-700.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{background:#000;color:#fff;font-family:'HV Inter',Inter,system-ui,sans-serif}
+.note{position:fixed;left:16px;bottom:16px;z-index:20;font:500 12px/16px 'HV Inter',sans-serif;color:rgba(255,255,255,.55);background:rgba(20,20,20,.7);border:1px solid rgba(255,255,255,.12);padding:8px 12px;border-radius:10px;backdrop-filter:blur(10px)}
+#hero{position:relative;height:320vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%}
+.scene{position:absolute;inset:0;width:1920px;height:1080px;display:block}
+.ttl{position:absolute;left:0;right:0;top:215px;text-align:center;z-index:5}
+.ttl h1{font:700 128px/1 'HV Inter',sans-serif;letter-spacing:-.045em}
+.ttl h1 span{color:#8a8a88}.ttl h1 i{color:#4ABE18;font-style:normal}
+.ttl p{margin-top:22px;font:400 24px/32px 'HV Inter',sans-serif;color:rgba(255,255,255,.7)}
+
+/* the lens */
+.lens{position:absolute;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:84px;z-index:4;will-change:transform;
+  box-shadow:0 40px 90px rgba(0,0,0,.65),0 6px 18px rgba(0,0,0,.45)}
+.lens .rim,.lens .core{position:absolute;overflow:hidden}
+.lens .rim{inset:0;border-radius:84px}
+.lens .core{inset:16px;border-radius:70px}
+.lens img{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;transform-origin:0 0}
+.lens .rim img{filter:blur(5px) brightness(1.15)}
+.lens .core img{filter:brightness(1.12) contrast(1.04)}
+/* dispersion: warm on one side, cool on the other, only on the rim */
+.lens .disp{position:absolute;inset:0;border-radius:84px;mix-blend-mode:screen;pointer-events:none;
+  background:linear-gradient(135deg,rgba(110,180,255,.42),rgba(110,180,255,0) 26%,rgba(255,255,255,0) 70%,rgba(255,150,80,.38));
+  -webkit-mask:radial-gradient(closest-side,transparent 86%,#000 97%);mask:radial-gradient(closest-side,transparent 86%,#000 97%)}
+/* glass edge + specular */
+.lens .edge{position:absolute;inset:0;border-radius:84px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 40px rgba(255,255,255,.06)}
+.lens .core-edge{position:absolute;inset:16px;border-radius:70px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 10px 24px rgba(255,255,255,.05)}
+.lens .spec{position:absolute;left:22px;top:14px;width:58%;height:34%;border-radius:60px 60px 40px 40px;pointer-events:none;
+  background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.28),rgba(255,255,255,0) 60%);mix-blend-mode:screen}
+.cue{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);font:500 11px/1 'HV Inter',sans-serif;letter-spacing:.18em;color:rgba(255,255,255,.45);z-index:6}
+.after{height:60vh;display:grid;place-items:center;color:rgba(255,255,255,.4);font-size:14px}
+@media (prefers-reduced-motion:reduce){.cue{display:none}}
+</style>
+</head>
+<body>
+<section id="hero">
+  <div class="pin">
+    <div class="stage" id="stage">
+      <img class="scene" src="../assets/hero7/scene.webp" alt="Tokkey plugged into a Mac mini and a MacBook. Concept render">
+      <div class="ttl"><h1><span>Plug in.</span> Run bigger AI<i>.</i></h1><p>Run models your Mac couldn’t fit before.</p></div>
+      <div class="lens" id="lens" aria-hidden="true">
+        <div class="rim"><img src="../assets/hero7/scene.webp" alt=""></div>
+        <div class="core"><img src="../assets/hero7/scene.webp" alt=""></div>
+        <i class="disp"></i><i class="edge"></i><i class="core-edge"></i><i class="spec"></i>
+      </div>
+      <div class="cue">SCROLL</div>
+    </div>
+  </div>
+</section>
+<div class="after">Next section</div>
+<div class="note">Prototype · scroll to move the glass lens</div>
+<script>
+(function(){
+const stage=document.getElementById('stage'),lens=document.getElementById('lens'),hero=document.getElementById('hero');
+const rimI=lens.querySelector('.rim img'),coreI=lens.querySelector('.core img'),cue=document.querySelector('.cue');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){const S=Math.max(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-57%) scale(${S})`}
+addEventListener('resize',fit);fit();
+const L=360,PAD=16;
+// lens path in stage px: x, y, magnification
+const K=[[0,-120,250,1.0],[.30,720,905,1.75],[.52,720,905,1.75],[.80,1560,742,1.55],[1,2140,560,1.2]];
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k;
+function at(t){for(let i=1;i<K.length;i++){if(t<=K[i][0]){const a=K[i-1],b=K[i],k=ease((t-a[0])/(b[0]-a[0]||1));return [lerp(a[1],b[1],k),lerp(a[2],b[2],k),lerp(a[3],b[3],k)]}}const z=K[K.length-1];return [z[1],z[2],z[3]]}
+let cur=null;
+function place(x,y,m){
+  lens.style.transform=`translate(${x}px,${y}px)`;
+  // the point under the lens centre stays put; everything around it is magnified
+  const rm=m*.92;
+  rimI.style.transform=`translate(${L/2-x*rm}px,${L/2-y*rm}px) scale(${rm})`;
+  const c=L/2-PAD;coreI.style.transform=`translate(${c-x*m}px,${c-y*m}px) scale(${m})`;
+}
+function tick(){
+  const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight,t=RM?.4:clamp(-r.top/span,0,1);
+  const [x,y,m]=at(t);
+  if(!cur)cur=[x,y,m];
+  cur=cur.map((v,i)=>v+([x,y,m][i]-v)*.18);
+  place(cur[0],cur[1],cur[2]);
+  cue.style.opacity=1-clamp(t/.06,0,1);
+  requestAnimationFrame(tick);
+}
+tick();
+})();
+</script>
+</body>
+</html>

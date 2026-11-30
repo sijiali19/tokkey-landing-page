@@ -213,3 +213,11 @@ body.docpage,body.docpage html{background:#fff}
   .docpage .doc>.backb{margin:8px 0 8px}
 }
 .backb+.art-h{margin-top:16px}
+
+/* featured card: shorter — the square cover is cropped to a fixed band instead of setting the card height */
+.feat .fimg{display:block;height:clamp(320px,30vw,460px)}
+.feat .fimg img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 58%!important}
+.feat .ftxt{padding:32px 48px}
+.feat h2{margin-top:16px}.feat p{margin-top:16px}.feat .meta{margin-top:20px}.feat .rd{margin-top:12px}
+@media (max-width:1100px){.feat .fimg{height:auto;aspect-ratio:16/9}}
+@media (max-width:860px){.feat .fimg{aspect-ratio:16/10}.feat .ftxt{padding:16px}}

@@ -2,7 +2,19 @@
 <title>Blog and Docs · Tokkey</title><meta name="description" content="What's new at Tokkey: guides, engineering notes, benchmarks and docs.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/docs.css?v=136">
+<style id="feat-half">
+/* featured card at half the height of the square cover: image band is 2:1 instead of 1:1 */
+.feat{align-items:stretch!important}
+.feat .fimg{display:block!important;height:auto!important;min-height:0!important;aspect-ratio:2/1!important;position:relative!important}
+.feat .fimg img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 58%!important}
+.feat .ftxt{padding:28px 48px!important}
+.feat h2{font-size:clamp(26px,2vw,38px)!important;margin-top:14px!important}
+.feat p{margin-top:12px!important;font-size:16px!important;line-height:24px!important}
+.feat .meta{margin-top:16px!important}.feat .rd{margin-top:10px!important}
+@media (max-width:1100px){.feat .fimg{aspect-ratio:2/1!important}}
+@media (max-width:860px){.feat .fimg{aspect-ratio:16/9!important}.feat .ftxt{padding:16px!important}}
+</style>
 </head>
 <body data-page="docs">
 <main class="wrap">
@@ -11,14 +23,14 @@
     <a class="pill" href="devdoc.html"><i></i>New to Tokkey? Start the quickstart</a>
   </header>
 
-  <a class="feat" href="post.html" aria-label="Featured: Run a 35B model on a 16GB Mac">
-    <div class="fimg"><img src="assets/blog/featured.jpg" alt="Plug in. Get to work. Tokkey ready to run, connected locally to a Mac." width="1616" height="916"></div>
+  <a class="feat" href="post.html" aria-label="Featured: Running large MoE models faster on Mac">
+    <div class="fimg"><img src="assets/blog/moe_cover.jpg" alt="Tokkey plugged into the front port of a Mac mini on a desk" width="1024" height="1024" style="object-fit:cover;object-position:50% 55%"></div>
     <div class="ftxt">
-      <span class="fpill"><i></i>Featured · Guides</span>
-      <h2>Run a 35B model <br>on a 16GB Mac</h2>
-      <p>A step-by-step guide, from picking the model to your first answer, with the speeds we measured.</p>
-      <div class="meta">Tokkey team · Date · 6 min read</div>
-      <span class="rd">Read the guide</span>
+      <span class="fpill"><i></i>Featured · Engineering</span>
+      <h2>Running large MoE models faster on Mac</h2>
+      <p>How TokenFlow turns a fixed memory ceiling into usable capacity, so the same Mac runs bigger models at full speed.</p>
+      <div class="meta">Tokkey Engineering · 8 min read</div>
+      <span class="rd">Read the article</span>
     </div>
   </a>
 

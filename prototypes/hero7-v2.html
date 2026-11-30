@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tokkey — Hero 7 · v2 depth + light sweep</title>
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111110;--green:#4ABE18;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---------- nav (same glass bar as the site) ---------- */
+.nv{position:fixed;z-index:50;top:16px;left:16px;right:16px;height:76px;padding:0 36px;display:flex;align-items:center;border-radius:10px;
+  background:linear-gradient(180deg,rgba(38,38,38,.42),rgba(22,22,22,.3));border:1px solid rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.nv .brand{position:relative;display:block;width:171px;height:32px}
+.nv .brand img{position:absolute;left:0;top:0;height:32px;transition:opacity .35s,transform .35s}
+.nv .mk{opacity:0;transform:scale(.9)}
+.nv.s .full{opacity:0;transform:translateX(-6px)}.nv.s .mk{opacity:1;transform:none}
+.nv ul{display:flex;gap:37px;list-style:none;margin-left:auto;margin-right:37px;font-size:16px}
+.nv ul a{color:rgba(255,255,255,.72);transition:color .2s}.nv ul a:hover{color:#fff}
+.nv .btn{height:44px;padding:0 22px;border-radius:23px;background:#fff;color:#000;font-weight:600;font-size:16px;display:inline-flex;align-items:center}
+@media (max-width:900px){.nv{top:8px;left:8px;right:8px;height:60px;padding:0 8px 0 16px}.nv ul{display:none}.nv .brand{width:140px}.nv .brand img{height:26px}.nv .btn{margin-left:auto;height:40px;padding:0 16px;font-size:14px}}
+
+/* ---------- hero: sticky stage, scroll drives a camera dolly ---------- */
+.hero{position:relative;height:320vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.view{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 45%}
+/* 1920×1080 design frame, scaled to cover the viewport (set in JS) */
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-style:preserve-3d;will-change:transform}
+.cam{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.ly{position:absolute;left:-96px;top:-54px;width:2112px;height:1188px;pointer-events:none;transform-style:preserve-3d;will-change:transform,opacity,filter}
+.ly img{display:block;width:100%;height:100%;user-select:none}
+.shade{position:absolute;inset:-60px;pointer-events:none}
+.sh-top{background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0) 48%)}
+.sh-side{background:linear-gradient(270deg,rgba(0,0,0,.8),rgba(0,0,0,0) 26%),linear-gradient(60deg,rgba(0,0,0,.75),rgba(0,0,0,0) 34%)}
+
+
+/* ---- v2: light sweep across metal (masked to each object) ---- */
+.sw{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;overflow:hidden;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;will-change:opacity}
+.sw i{position:absolute;top:-30%;left:0;width:var(--bw,70px);height:160%;transform-origin:50% 50%;will-change:transform;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35) 35%,rgba(255,255,255,1) 50%,rgba(255,255,255,.35) 65%,rgba(255,255,255,0))}
+.sw.soft i{--bw:160px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.3) 50%,rgba(255,255,255,0))}
+.sw-front{-webkit-mask-image:url(../assets/hero7/front.webp);mask-image:url(../assets/hero7/front.webp)}
+.sw-lap{-webkit-mask-image:url(../assets/hero7/laptop.webp);mask-image:url(../assets/hero7/laptop.webp)}
+/* kinetic headline lines */
+.hl .l1,.hl .l2{display:inline-block;will-change:transform}
+/* headline sits in the stage at depth 0 */
+.hl{position:absolute;left:0;right:0;top:186px;text-align:center;font-size:112px;line-height:156px;letter-spacing:-.03em;font-weight:600;transform-style:preserve-3d;will-change:transform,opacity}
+.hl .l2{font-weight:400;color:#808080}
+.hl .l2 b{font-weight:600;color:rgba(255,255,255,.92)}
+.hl i{font-style:normal;color:var(--green)}
+.hl .w{display:inline-block;opacity:0;transform:translateY(.32em);filter:blur(8px)}
+.ready .hl .w{animation:wIn 1.1s var(--ease) forwards;animation-delay:calc(.55s + var(--i)*70ms)}
+@keyframes wIn{to{opacity:1;transform:none;filter:none}}
+
+/* under-hero copy that appears as the camera pushes in */
+.sub::before{content:'';position:absolute;left:50%;top:50%;width:160vw;height:70vh;transform:translate(-50%,-30%);background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));z-index:-1}
+.sub{position:absolute;left:50%;bottom:7vh;transform:translate(-50%,20px);width:min(640px,88vw);text-align:center;opacity:0;z-index:5;transition:none}
+.sub p{font-size:clamp(16px,1.25vw,20px);line-height:1.5;color:rgba(255,255,255,.72)}
+.sub .cta{display:flex;gap:12px;justify-content:center;margin-top:24px}
+.cta a{height:48px;padding:0 24px;border-radius:24px;display:inline-flex;align-items:center;font-weight:600;font-size:16px}
+.cta .pri{background:#fff;color:#000}
+.cta .gh{border:1px solid rgba(255,255,255,.24);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(255,255,255,.06)}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:5}
+.cue i{width:1px;height:36px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* next section stub, so the hero has somewhere to hand off to */
+.next{min-height:70vh;display:grid;place-items:center;background:#000;border-top:1px solid #161618;padding:120px 24px}
+.next p{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+
+/* mobile: the 16:9 frame is cropped by cover-scaling; lift the copy */
+.hl .mb{display:none}
+@media (max-width:767px){.hl{top:190px;font-size:56px;line-height:64px;letter-spacing:-.035em}.hl .mb{display:inline}.sub{bottom:8vh}.cue{display:none}
+  .cta a{height:44px;padding:0 18px;font-size:15px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.ready .hl .w{animation:none;opacity:1;transform:none;filter:none}.cue i{animation:none}}
+</style>
+</head>
+<body>
+<nav class="nv" id="nv" aria-label="Main">
+  <a class="brand" href="index.html" aria-label="Tokkey home"><img class="full" src="../assets/nav/logo.svg" alt="Tokkey"><img class="mk" src="../assets/nav/mark.svg" alt=""></a>
+  <ul><li><a href="software.html">Software</a></li><li><a href="models.html">Models</a></li><li><a href="blog.html">Docs</a></li></ul>
+  <a class="btn" href="software.html#access">Reserve your spot</a>
+</nav>
+
+<section class="hero" id="hero" aria-label="Bigger AI models for your device, in one key.">
+  <div class="pin">
+    <div class="view">
+      <div class="stage" id="stage">
+        <div class="cam" id="cam">
+          <!-- far → near. data-z = depth in px (negative = further away) -->
+          <div class="ly" data-z="-900" data-k="bg"><img src="../assets/hero7/bg.webp" alt=""></div>
+          <div class="ly" data-z="-700" data-k="far"><img src="../assets/hero7/far.webp" alt=""></div>
+          <div class="ly" data-z="0" data-k="shade"><div class="shade sh-top"></div></div>
+          <h1 class="hl" id="hl" data-z="0">
+            <span class="l1" id="l1"><span class="w" style="--i:0">Bigger</span> <span class="w" style="--i:1">AI</span> <span class="w" style="--i:2">models</span></span><br>
+            <span class="l2" id="l2"><span class="w" style="--i:3">for</span> <span class="w" style="--i:4">your</span> <span class="w" style="--i:5">device,</span><br class="mb"> <b><span class="w" style="--i:6">in</span> <span class="w" style="--i:7">one</span> <span class="w" style="--i:8">key<i>.</i></span></b></span>
+          </h1>
+          <div class="ly" data-z="300" data-k="laptop"><img src="../assets/hero7/laptop.webp" alt="Tokkey plugged into a MacBook. Concept render"><div class="sw soft sw-lap" id="swL"><i></i></div></div>
+          <div class="ly" data-z="480" data-k="front"><img src="../assets/hero7/front.webp" alt="Tokkey plugged into a Mac mini. Concept render"><div class="sw sw-front" id="swF"><i></i></div></div>
+          <div class="ly" data-z="440" data-k="shade"><div class="shade sh-side"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="grain"></div>
+    <div class="sub" id="sub">
+      <p>Plug Tokkey into your Mac and run models it couldn’t fit before. Private, local, no token bills.</p>
+      <div class="cta"><a class="pri" href="software.html#access">Reserve your spot</a><a class="gh" href="models.html">See the models</a></div>
+    </div>
+    <div class="cue" id="cue"><i></i>Scroll</div>
+  </div>
+</section>
+
+<section class="next"><p>Next section</p></section>
+
+<script>
+(function(){
+  const P=1600;                       // perspective, must match .view
+  const stage=document.getElementById('stage'),cam=document.getElementById('cam'),hl=document.getElementById('hl');
+  const sub=document.getElementById('sub'),cue=document.getElementById('cue'),nv=document.getElementById('nv'),hero=document.getElementById('hero');
+  const layers=[...document.querySelectorAll('.ly')].map(el=>({el,z:+el.dataset.z,k:el.dataset.k}));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+  const ease=t=>1-Math.pow(1-t,3), easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+  // cover-fit the 1920×1080 frame
+  let S=1;
+  function fit(){const w=innerWidth,h=innerHeight;S=Math.max(w/1920,h/1080);if(w<768)S=h/1080*1.02;stage.style.transform=`translate(-50%,-50%) scale(${S})`;}
+  addEventListener('resize',fit);fit();
+
+  // pointer parallax (desktop only); smoothed
+  let mx=0,my=0,tx=0,ty=0;
+  if(matchMedia('(hover:hover)').matches&&!reduce){addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});}
+
+  // intro: layers fly in from their own depth (near ones travel furthest)
+  let t0=0;const INTRO=reduce?0:1800;
+
+  const swF=document.getElementById('swF'),swL=document.getElementById('swL'),l1=document.getElementById('l1'),l2=document.getElementById('l2');
+  // rest scale + pivot per layer: stronger near/far contrast (near = bigger, far = smaller + darker)
+  const REST={front:{s:1.1,px:-220,py:360},far:{s:.82,px:-240,py:-344},laptop:{s:1.04,px:444,py:26}};
+  const sweep=(el,t,o,x0=-200,x1=2300)=>{el.firstElementChild.style.transform=`translateX(${lerp(x0,x1,t)}px) rotate(18deg)`;el.style.opacity=o};
+  function frame(now){
+    const it=INTRO?clamp((now-t0)/INTRO,0,1):1, ie=ease(it);
+    const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;
+    const p=clamp(-r.top/span,0,1);
+    // pacing: hold (0–.12) → push (.12–.75) → settle on the key (.75–1)
+    const pe=easeIO(clamp((p-.12)/.63,0,1)), pl=clamp((p-.75)/.25,0,1);
+    mx=lerp(mx,tx,.06);my=lerp(my,ty,.06);
+
+    // camera: dolly into the Tokkey on the Mac mini, orbiting a few degrees as it goes
+    const dolly=reduce?0:pe*700, KZ=480, K={x:740-960,y:900-540}, comp0=(P-KZ)/P;
+    const tgt={x:lerp(K.x,0,pe),y:lerp(K.y,-70,pe)}, f=(P-KZ-dolly)/P;
+    const camX=tgt.x*f-comp0*K.x, camY=tgt.y*f-comp0*K.y;
+    const orbit=reduce?0:lerp(3,-6,pe)+pl*2;
+    cam.style.transform=`translate3d(${camX}px,${camY}px,${dolly}px) rotateY(${orbit+mx*2.4}deg) rotateX(${-my*1.8+pe*2}deg)`;
+
+    layers.forEach(({el,z,k})=>{
+      const comp=(P-z)/P, R0=REST[k]||{s:1,px:0,py:0};
+      const zi=z-(1-ie)*(k==='front'?620:k==='laptop'?0:200);
+      let x=0,y=0,op=1,blur=0,rot=0,br=1;
+      if(k==='front'){x=-(1-ie)*220;y=(1-ie)*140;rot=lerp(-7,0,ie)+pe*4-pl*2}
+      if(k==='laptop'){x=(1-ie)*260+pe*320;y=-(1-ie)*80-pe*40;rot=lerp(5,0,ie)-pe*3;op=1-clamp((p-.5)/.3,0,1)}
+      if(k==='far'){op=clamp(it*1.6,0,1)*(1-pe*.7);blur=2+pe*8;br=.7}
+      if(k==='bg'){op=lerp(.35,1,ie);x=-pe*60}
+      el.style.transform=`translate3d(${x}px,${y}px,${zi}px) scale(${comp}) translate(${R0.px}px,${R0.py}px) rotateZ(${rot}deg) scale(${R0.s}) translate(${-R0.px}px,${-R0.py}px)`;
+      el.style.opacity=op;
+      el.style.filter=(blur||br!==1)?`blur(${blur}px) brightness(${br})`:'none';
+    });
+
+    // light sweeps: once at the end of the intro, then scrubbed by scroll as the camera arrives
+    const s1=clamp((it-.55)/.45,0,1);                // intro pass
+    const s2=clamp((p-.58)/.3,0,1);                  // arrival pass on the key
+    if(s2>0)sweep(swF,s2,Math.sin(s2*Math.PI),620,1240);else sweep(swF,s1,Math.sin(s1*Math.PI)*.8,0,1300);
+    sweep(swL,clamp((p-.18)/.35,0,1),Math.sin(clamp((p-.18)/.35,0,1)*Math.PI)*.8+Math.sin(s1*Math.PI)*.5);
+
+    // kinetic headline: lines part and grow, then fade as the camera passes
+    const hp=clamp((p-.1)/.5,0,1), he=easeIO(hp);
+    l1.style.transform=`translateX(${-he*110}px)`;l2.style.transform=`translateX(${he*110}px)`;
+    hl.style.transform=`translateY(${he*30}px) scale(${1+he*.16})`;
+    hl.style.opacity=1-clamp((p-.38)/.25,0,1);
+
+    const sp=clamp((p-.7)/.22,0,1);
+    sub.style.opacity=sp;sub.style.transform=`translate(-50%,${(1-ease(sp))*24}px)`;
+    sub.style.pointerEvents=sp>.5?'auto':'none';
+    cue.style.opacity=1-clamp(p/.08,0,1);
+    nv.classList.toggle('s',p>.62);
+    requestAnimationFrame(frame);
+  }
+  // wait for images so the intro doesn't start on empty layers
+  const imgs=[...document.images];let n=0;const go=()=>{t0=performance.now();document.body.classList.add('ready');requestAnimationFrame(frame)};
+  imgs.forEach(im=>{if(im.complete)n++;else im.addEventListener('load',()=>{if(++n===imgs.length)go()},{once:true})});
+  if(n===imgs.length)go();
+})();
+</script>
+</body>
+</html>
