@@ -1674,7 +1674,7 @@ body{background:transparent!important}
   <div class="fxm" aria-label="Features"><div class="fxm-chips"><button type="button" class="fxm-chip on" data-i="0">Router</button><button type="button" class="fxm-chip" data-i="1">Local Agent</button><button type="button" class="fxm-chip" data-i="2">Agent Hub</button><button type="button" class="fxm-chip" data-i="3">Your Workflow</button><button type="button" class="fxm-chip" data-i="4">Same Computer</button></div><div class="fxm-track" id="fxmT"><article class="fxm-card"><em>01</em><h3>Router</h3><p>Each task goes to the right model: on your Mac, or the cloud if you allow it.</p><div class="fxm-shot" style="background-image:url(assets/ft/m0.webp)" role="img" aria-label="Router in the Tokkey app"></div></article><article class="fxm-card"><em>02</em><h3>Local Agent</h3><p>Runs 100% locally — nothing you type leaves your Mac.</p><div class="fxm-shot" style="background-image:url(assets/ft/m1.webp)" role="img" aria-label="Local Agent in the Tokkey app"></div></article><article class="fxm-card"><em>03</em><h3>Agent Hub</h3><p>See, start and stop models on Mac. No terminal needed.</p><div class="fxm-shot" style="background-image:url(assets/ft/m2.webp)" role="img" aria-label="Agent Hub in the Tokkey app"></div></article><article class="fxm-card"><em>04</em><h3>Your Workflow</h3><p>Your agents finish real tasks on Mac, from start to done.</p><div class="fxm-shot" style="background-image:url(assets/ft/m3b.webp)" role="img" aria-label="Your Workflow in the Tokkey app"></div></article><article class="fxm-card"><em>05</em><h3>Same Computer</h3><p>No new hardware, it runs on the Mac you already have.</p><div class="fxm-shot" style="background-image:url(assets/ft/m4.webp)" role="img" aria-label="Same Computer in the Tokkey app"></div></article></div><div class="fxm-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 <script>(function(){const st=document.getElementById('fxp');if(!st)return;const mos=[...st.querySelectorAll('.fx-mo')];
-function sync(){const on=st.querySelector('.fx-scr.on'),i=on?on.dataset.i:'0';mos.forEach(m=>{const a=m.dataset.i===i;if(a&&!m.classList.contains('on')){m.classList.remove('run');void m.offsetWidth;m.classList.add('on','run')}else if(!a&&m.classList.contains('on'))m.classList.remove('on','run')})}
+function sync(){const on=st.querySelector('.fx-scr.on'),i=on?on.dataset.i:'0';mos.forEach(m=>{const a=m.dataset.i===i;if(a&&!m.classList.contains('on')){m.classList.remove('run');void m.offsetWidth;m.classList.add('on');if(document.getElementById('ftsec').dataset.live)m.classList.add('run')}else if(!a&&m.classList.contains('on'))m.classList.remove('on','run')})}
 [...st.querySelectorAll('.fx-scr')].forEach(im=>new MutationObserver(sync).observe(im,{attributes:true,attributeFilter:['class']}));sync();})();</script>
 </section>
 
@@ -1989,10 +1989,12 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(i);arm()});
  t.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(cur+k+tabs.length)%tabs.length;show(n);tabs[n].focus();arm()})});
 const rail=sec.querySelector('.fx-rail');rail.addEventListener('pointerenter',()=>{hold=true;clearTimeout(timer);tabs.forEach(t=>t.classList.remove('run'))});rail.addEventListener('pointerleave',()=>{hold=false;show(cur);arm()});
 /* play from the start each time the section arrives: the demo runs, then the next tab takes over on its own */
-function replay(){const on=shots[cur];if(!on)return;on.classList.remove('on');void on.offsetWidth;on.classList.add('on')}
-let seen=false;new IntersectionObserver(es=>es.forEach(e=>{const r=e.intersectionRatio;
- if(r>=.55&&!vis){vis=true;shots.forEach(s=>s.loading='eager');if(!seen){seen=true;cur=0}show(cur);replay();arm()}
- else if(r<.15&&vis){vis=false;clearTimeout(timer);tabs.forEach(t=>t.classList.remove('run'));seen=false}}),{threshold:[0,.15,.55]}).observe(sec);
+function replay(){sec.querySelectorAll('.fx-mo').forEach(m=>{m.classList.remove('run');void m.offsetWidth;if(m.classList.contains('on'))m.classList.add('run')})}
+/* start only once the whole demo window is on screen (90% of it), not when the section first peeks in */
+const stg=document.getElementById('fxp')||sec;shots.forEach(s=>s.loading='eager');
+new IntersectionObserver(es=>es.forEach(e=>{const r=e.intersectionRatio;
+ if(r>=.9&&!vis){vis=true;sec.dataset.live='1';cur=0;show(0);replay();arm()}
+ else if(r<.3&&vis){vis=false;delete sec.dataset.live;clearTimeout(timer);tabs.forEach(t=>t.classList.remove('run'))}}),{threshold:[0,.3,.9]}).observe(stg);
 function fit(){sec.style.setProperty('--z',Math.min(1,document.documentElement.clientWidth/1920))}
 addEventListener('resize',fit);fit();show(0);
 })();
