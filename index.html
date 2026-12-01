@@ -1736,7 +1736,7 @@ function sync(){const on=st.querySelector('.fx-scr.on'),i=on?on.dataset.i:'0';mo
 <section class="s3-sec" id="s3sec" aria-label="Cost compare">
 <div class="s3-c">
   <div class="s3-bg"><img src="assets/aurora.jpg" alt="" loading="lazy"></div>
-  <h2 class="s3-h"><span><b>Pay</b></span> <span><b>once.</b></span> <span>Not</span> <span>per</span> <span>token<i class="s3-gd">.</i></span></h2><span id="s3mn" hidden></span>
+  <h2 class="s3-h"><span><b>Pay</b></span> <span><b>once.</b></span> <span>Not</span> <span>per</span> <span>token<i class="s3-gd">.</i></span><span class="s2-pill s3-mt" role="img" aria-label="Tokens keep running, cost stays at zero"><span class="s3-mn" id="s3mn">0</span><span class="s3-mu">tokens</span><span class="s3-mc">$0.00</span></span></h2>
   <div class="s3-glass s3-bar">
     <span class="s3-mono s3-ul" id="s3ul">Monthly usage</span>
     <span class="s3-uv" id="s3uv">200M tokens</span>
@@ -1784,9 +1784,9 @@ sc.addEventListener('scroll',()=>{const c=[...sc.children],x=sc.scrollLeft;let b
             <p class="dp-msrp">MSRP <s>$189</s><span class="dp-save">Save $60</span></p>
           </article>
           <article class="dp-card dp-eb">
-            <span class="dp-lbl">Super early bird</span>
-            <div class="dp-row"><p class="dp-price">$149</p></div>
-            <p class="dp-msrp">MSRP <s>$189</s></p>
+            <span class="dp-lbl">MSRP</span>
+            <div class="dp-row"><p class="dp-price">$189</p></div>
+            <p class="dp-msrp">Regular retail price</p>
           </article>
         </div>
         <a class="dp-cta" href="https://tokkey.ai/products/tokkey-deposit-reservation" target="_blank" rel="noopener">Reserve for $5<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -2409,6 +2409,8 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
  #s3sec .s3-h{display:block!important}
  #s3sec .s3-h span{display:inline}
  #s3sec .s3-h span:nth-child(2):after{content:"";display:block}
+ #s3sec .s3-h .s3-mt{display:flex!important;width:max-content;margin-top:14px;white-space:nowrap;font-size:14px}
+ #s3sec .s3-h .s3-mt span{display:inline-block}
  #s3sec .s3-note{position:static;margin:24px 0 0;font-size:12px;line-height:18px}
 }
 </style>
