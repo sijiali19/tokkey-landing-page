@@ -7,22 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-            mono: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
+  
+  <script src="assets/post/chart.umd.js"></script>
+  <script src="assets/post/lucide.min.js"></script>
+  
   <style>
     html, body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -105,6 +93,7 @@
   </style>
 <link rel="stylesheet" href="assets/site.css">
 <style>body{padding-top:0!important}#reading-progress{background:#4ABE18!important}</style>
+<link rel="stylesheet" href="assets/post/tw.css">
 </head>
 <body data-page="docs" class="bg-[#F8F8F6] text-[#1C1D1B] dark:bg-[#141514] dark:text-[#EDEDEA] transition-colors duration-200 overflow-x-hidden">
 
@@ -1123,7 +1112,7 @@
 
       // Copy link
       document.getElementById('copy-link-btn').addEventListener('click', () => {
-        const shareUrl = 'https://tokkey.ai/blog/tokenflow-end-to-end-inference-architecture';
+        const shareUrl = location.href.split('#')[0];
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(shareUrl).then(() => showToast('Article link copied')).catch(() => fallbackCopy(shareUrl));
         } else {
@@ -1669,5 +1658,6 @@
     })();
   </script>
 <script src="assets/site.js"></script>
+<script src="assets/lenis.min.js"></script><script src="assets/motion.js"></script>
 </body>
 </html>

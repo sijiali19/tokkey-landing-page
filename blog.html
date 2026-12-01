@@ -15,6 +15,7 @@
 @media (max-width:1100px){.feat .fimg{aspect-ratio:2/1!important}}
 @media (max-width:860px){.feat .fimg{aspect-ratio:16/9!important}.feat .ftxt{padding:16px!important}}
 </style>
+<style>.post.soon{cursor:default}.post.soon .pimg img{opacity:.55}.post.soon h3{color:var(--mu,#8a8a88)}</style>
 </head>
 <body data-page="docs">
 <main class="wrap">
@@ -64,17 +65,17 @@
   const P=[
     ['announcements','beta','Announcements','Tokkey beta: what’s in it and how to join'],
     ['benchmarks','bench','Benchmarks','Tokens per second on M-series Macs, measured'],
-    ['engineering','eng','Engineering','How Tokkey loads only the part of a model each step needs'],
+    ['engineering','eng','Engineering','Running large MoE models faster on Mac'],
     ['stories','stories','Stories','How early testers use Tokkey every day']
   ];
-  const TABS=[['all','All'],['announcements','Announcements'],['changelog','Changelog'],['guides','Guides'],['engineering','Engineering'],['benchmarks','Benchmarks'],['stories','Stories']];
+  const TABS=[['all','All'],['announcements','Announcements'],['engineering','Engineering'],['benchmarks','Benchmarks'],['stories','Stories']];
   let cat=(location.hash||'#all').slice(1),n=4;
   const tabs=document.getElementById('tabs'),posts=document.getElementById('posts'),more=document.getElementById('more');
   tabs.innerHTML=TABS.map(t=>'<button class="pill" data-c="'+t[0]+'">'+t[1]+'</button>').join('');
   function draw(){
     tabs.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
     const list=P.filter(p=>cat==='all'||p[0]===cat);
-    posts.innerHTML=list.slice(0,n).map(p=>'<a class="post" href="post.html"><div class="pimg"><img src="assets/blog/'+p[1]+'.jpg" alt="" width="1280" height="715" loading="lazy"></div><div class="meta"><span class="label">Date</span><span class="tag">'+p[2]+'</span></div><h3>'+p[3]+'</h3></a>').join('')||'<p class="muted">No posts here yet.</p>';
+    posts.innerHTML=list.slice(0,n).map(p=>{const live=p[0]==='engineering',tag=live?'a':'div';return '<'+tag+' class="post'+(live?'':' soon')+'"'+(live?' href="post.html"':' aria-disabled="true"')+'><div class="pimg"><img src="assets/blog/'+p[1]+'.jpg" alt="" width="1280" height="715" loading="lazy"></div><div class="meta">'+(live?'<span class="label">8 min read</span>':'<span class="label">Coming soon</span>')+'<span class="tag">'+p[2]+'</span></div><h3>'+p[3]+'</h3></'+tag+'>'}).join('')||'<p class="muted">No posts here yet.</p>';
     more.parentElement.hidden=list.length<=n;
   }
   tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;n=4;history.replaceState(null,'','#'+cat);draw()};
@@ -84,4 +85,5 @@
 })();
 </script>
 <script src="assets/docs.js"></script>
+<script src="assets/lenis.min.js"></script><script src="assets/motion.js"></script>
 </body></html>
