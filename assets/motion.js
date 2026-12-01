@@ -37,10 +37,17 @@
     document.querySelectorAll(sel).forEach(function(el){
       if (el.closest('#sx,#s2sec')) return;            // hero + made-to-fit already drive their own motion
       items.push({ el: el, kind: kind });
-      el.style.willChange = kind === 'rise' ? 'translate, opacity' : 'scale';
+      el.style.willChange = kind === 'rise' ? 'translate, opacity' : 'scale, translate';
     });
   }
   collect(SEL.rise, 'rise'); collect(SEL.grow, 'grow');
+  // 3) Parallax depth (option A): photos drift inside their frames, so the frame and the picture
+  //    move at different speeds. Pictures are scaled up a little so no edge ever shows.
+  document.querySelectorAll('.s3-scc img,.dp-hand img').forEach(function(el){
+    if (el.closest('#sx,#s2sec')) return;
+    items.push({ el: el, kind: 'para', box: el.parentElement });
+    el.style.willChange = 'translate'; el.style.scale = '1.12';
+  });
   if (!items.length) return;
 
   var ease = function(t){ return 1 - Math.pow(1 - t, 3); };
@@ -57,8 +64,16 @@
       if (it.kind === 'rise'){
         it.el.style.translate = '0 ' + ((1 - e) * 48).toFixed(1) + 'px';
         it.el.style.opacity = (0.15 + e * 0.85).toFixed(3);
-      } else {
+      } else if (it.kind === 'grow'){
         it.el.style.scale = (0.94 + e * 0.06).toFixed(4);
+        // the visual travels a little slower than the page: it lags below centre, leads above it
+        var c = r.top + r.height / 2 - vh / 2;
+        it.el.style.translate = '0 ' + (-c * 0.07).toFixed(1) + 'px';
+      } else {
+        // the picture inside its frame: from +5% (frame entering) to -5% (frame leaving)
+        var b = it.box.getBoundingClientRect();
+        var q = Math.min(1, Math.max(-1, (b.top + b.height / 2 - vh / 2) / (vh / 2 + b.height / 2)));
+        it.el.style.translate = '0 ' + (q * 5).toFixed(2) + '%';
       }
     }
     requestAnimationFrame(frame);
