@@ -221,3 +221,5 @@ body.docpage,body.docpage html{background:#fff}
 .feat h2{margin-top:16px}.feat p{margin-top:16px}.feat .meta{margin-top:20px}.feat .rd{margin-top:12px}
 @media (max-width:1100px){.feat .fimg{height:auto;aspect-ratio:16/9}}
 @media (max-width:860px){.feat .fimg{aspect-ratio:16/10}.feat .ftxt{padding:16px}}
+
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #4ABE18;outline-offset:2px}

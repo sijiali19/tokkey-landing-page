@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Running large MoE models faster on Mac · Tokkey Blog</title>
+<meta name="description" content="How Tokkey runs large MoE models faster on Apple silicon Macs: expert residency, prefetch and the memory budget behind it.">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -94,6 +95,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>body{padding-top:0!important}#reading-progress{background:#4ABE18!important}</style>
 <link rel="stylesheet" href="assets/post/tw.css">
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}</style>
 </head>
 <body data-page="docs" class="bg-[#F8F8F6] text-[#1C1D1B] dark:bg-[#141514] dark:text-[#EDEDEA] transition-colors duration-200 overflow-x-hidden">
 
@@ -995,16 +997,7 @@
 
           <!-- Quiet Flat Newsletter & Early Access Band -->
           <div class="pt-6 space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 p-6 rounded-xl bg-white dark:bg-[#1B1C1A] border border-[#E6E5E0] dark:border-[#2A2B28]">
-              <div>
-                <h3 class="text-base font-semibold text-[#1C1D1B] dark:text-[#EDEDEA]">Get new posts and release notes by email.</h3>
-                <p class="text-xs sm:text-sm text-[#7E7F7A] mt-0.5">About twice a month. Unsubscribe anytime.</p>
-              </div>
-              <form id="newsletter-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-                <input id="newsletter-email" type="email" required placeholder="you@example.com" class="px-3.5 py-2 rounded-full bg-[#F8F8F6] dark:bg-[#141514] border border-[#E0DFDA] dark:border-[#323330] text-sm text-[#1C1D1B] dark:text-[#EDEDEA] placeholder:text-[#9A9B95] focus:outline-none focus:border-[#3A8F12] sm:w-52" />
-                <button type="submit" class="px-4 py-2 rounded-full text-sm font-medium bg-[#1C1D1B] text-[#F8F8F6] dark:bg-[#EDEDEA] dark:text-[#141514] hover:opacity-85 transition-opacity">Subscribe</button>
-              </form>
-            </div>
+
 
             <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-[#7E7F7A]">
               <span>Ready to run large local MoE models on your Mac?</span>
@@ -1048,7 +1041,7 @@
           <input id="reserve-email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-lg border border-[#D7D6D0] dark:border-[#323330] bg-[#F8F8F6] dark:bg-[#141514] text-sm text-[#1C1D1B] dark:text-[#EDEDEA] focus:outline-none focus:border-[#3A8F12]" />
         </div>
         <button type="submit" class="w-full py-2.5 rounded-full text-sm font-medium bg-[#1C1D1B] text-[#F8F8F6] dark:bg-[#EDEDEA] dark:text-[#141514] hover:opacity-85 transition-opacity">
-          Join Early Access Waitlist
+          Reserve for $5
         </button>
       </form>
     </div>
@@ -1132,7 +1125,7 @@
       }
 
       // Newsletter
-      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      (document.getElementById('newsletter-form')||{addEventListener(){}}).addEventListener('submit', (e) => {
         e.preventDefault();
         const input = document.getElementById('newsletter-email');
         if (input.value.trim()) {
@@ -1158,7 +1151,7 @@
         if (emailInput.value.trim()) {
           reserveModal.classList.add('hidden');
           emailInput.value = '';
-          showToast('Spot reserved — preview confirmed');
+          window.open('https://tokkey.ai/products/tokkey-deposit-reservation','_blank','noopener');
         }
       });
 
