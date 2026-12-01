@@ -542,7 +542,7 @@ footer{display:flex;justify-content:space-between;padding:28px 48px 40px;color:#
 .s2-seg button:focus-visible{outline:2px solid #4ABE18;outline-offset:2px}
 .s2-seg .s2th{position:absolute;top:4px;bottom:4px;left:4px;border-radius:99px;background:#f2f2f2;transition:transform .5s cubic-bezier(.65,0,.35,1),width .5s cubic-bezier(.65,0,.35,1)}
 .s2-deck{position:absolute;left:0;top:80px;width:1920px;height:1000px;pointer-events:none}
-.s2-card{position:absolute;left:0;top:0;width:320px;height:320px;box-sizing:border-box;padding:34px 36px;border-radius:24px;border:1px solid #dcdcdc;background:rgba(34,34,32,.8);
+.s2-card{position:absolute;left:0;top:0;width:320px;height:320px;box-sizing:border-box;padding:34px 36px;border-radius:24px;border:1px solid #dcdcdc;background:rgba(30,30,28,.94);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 4px 64px #000;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden;pointer-events:auto;cursor:default;
   transition:transform .8s cubic-bezier(.65,0,.35,1),opacity .55s ease,border-color .3s,box-shadow .3s}
 .s2-card .s2l{position:relative;width:184px;height:184px;flex:none}
@@ -1245,7 +1245,11 @@ html.nv-s .nv-full{opacity:0;transform:translateX(-6px)}html.nv-s .nv-mark{opaci
 @media (max-width:1023px){.gl-sec{padding-left:24px!important;padding-right:24px!important}.gl-sub .gl-tag{margin-left:0}.gl-cap{padding:24px 24px 16px}.gl-scene{padding:8px 16px 24px}.gl-head h2{font-size:clamp(32px,7vw,48px)!important}}
 .s3-free{margin-top:16px}
 @media (max-width:1023px){.s3-in{padding:40px 24px!important}}
-#s2deck .s2-card{transition:opacity .55s ease,transform .7s cubic-bezier(.65,0,.35,1),border-color .3s,box-shadow .3s}
+@property --ry{syntax:'<angle>';inherits:false;initial-value:0deg}
+#s2deck .s2-card{transition:opacity .55s ease,transform .9s cubic-bezier(.65,0,.35,1),--ry .34s cubic-bezier(.2,.7,.3,1),border-color .3s,box-shadow .3s}
+#s2deck .s2-card.fa{--ry:90deg;transition:opacity .55s ease,transform .9s cubic-bezier(.65,0,.35,1),--ry .26s cubic-bezier(.6,0,.9,.4),border-color .3s,box-shadow .3s}
+#s2deck .s2-card.fb{--ry:-90deg;transition:none}
+#s2deck .s2-card.fa .s2f,#s2deck .s2-card.fa .s2d,#s2deck .s2-card.fb .s2f,#s2deck .s2-card.fb .s2d{transition:none}
 @media(prefers-reduced-motion:reduce){#s2deck .s2-card{transition:none}}
 /* per-token price bars: cloud bar grows with usage, Tokkey stays flat at $0 */
 .s3-bc{position:absolute;right:56px;bottom:128px;width:150px;height:288px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;pointer-events:none}
@@ -1984,7 +1988,11 @@ function arm(){clearTimeout(timer);if(!RM&&vis&&!hold)timer=setTimeout(()=>{show
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(i);arm()});
  t.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(cur+k+tabs.length)%tabs.length;show(n);tabs[n].focus();arm()})});
 const rail=sec.querySelector('.fx-rail');rail.addEventListener('pointerenter',()=>{hold=true;clearTimeout(timer);tabs.forEach(t=>t.classList.remove('run'))});rail.addEventListener('pointerleave',()=>{hold=false;show(cur);arm()});
-new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){shots.forEach(s=>s.loading='eager');show(cur);arm()}else clearTimeout(timer)}),{threshold:.3}).observe(sec);
+/* play from the start each time the section arrives: the demo runs, then the next tab takes over on its own */
+function replay(){const on=shots[cur];if(!on)return;on.classList.remove('on');void on.offsetWidth;on.classList.add('on')}
+let seen=false;new IntersectionObserver(es=>es.forEach(e=>{const r=e.intersectionRatio;
+ if(r>=.55&&!vis){vis=true;shots.forEach(s=>s.loading='eager');if(!seen){seen=true;cur=0}show(cur);replay();arm()}
+ else if(r<.15&&vis){vis=false;clearTimeout(timer);tabs.forEach(t=>t.classList.remove('run'));seen=false}}),{threshold:[0,.15,.55]}).observe(sec);
 function fit(){sec.style.setProperty('--z',Math.min(1,document.documentElement.clientWidth/1920))}
 addEventListener('resize',fit);fit();show(0);
 })();
@@ -2077,7 +2085,7 @@ Object.keys(M).forEach(k=>{const [n,t,sp]=M[k];const d=document.createElement('d
  deck.appendChild(d);C[k]=d;
  d.addEventListener('mouseenter',()=>{if(d.classList.contains('s2off'))return;hov=k;place();});
  d.addEventListener('mouseleave',()=>{if(hov===k){hov=null;place();}});
- const pick=()=>{if(d.classList.contains('s2off')||swiped)return;auto=false;clearTimeout(tk);const od=seq(S[cur]);if(od[od.length-1]===k){open=!open}else{const o=S[cur].order,n=o.length;rot[cur]=(n-1-o.indexOf(k)+n)%n;open=true}hov=null;place();};
+ const pick=()=>{if(d.classList.contains('s2off')||swiped)return;auto=false;clearTimeout(tk);const od=seq(S[cur]);hov=null;if(od[od.length-1]===k){flip(d,!open)}else{const o=S[cur].order,n=o.length;rot[cur]=(n-1-o.indexOf(k)+n)%n;open=false;place();setTimeout(()=>flip(d,true),620)}};
  d.addEventListener('click',pick);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});});
 let cur=0,hov=null,last={},rot=[0,0],open=false,swiped=false;
 /* the picked card moves to the front slot; the rest keep their order behind it */
@@ -2093,13 +2101,13 @@ function vars(g){const n=S[cur].order.length,cs=320*g.k,lx=(n-1)*g.dx,ly=g.y0+(n
 function place(){const st=S[cur],od=seq(st),g=geo();if(g)vars(g);
  Object.keys(C).forEach(k=>{const el=C[k],i=od.indexOf(k);
   if(i<0){el.classList.add('s2off');el.classList.remove('s2hov');if(g){el.style.transform=`translate(${g.dx*(od.length-1)}px,${g.y0+g.dy*(od.length-1)+20}px) scale(${g.k})`;return}const p=last[k]||{x:st.x,y:st.y};el.style.transform=`translate(${p.x+60}px,${p.y+30}px)`;return}
-  if(g){const fr=i===od.length-1;el.classList.remove('s2off');el.classList.toggle('s2open',fr&&open);el.tabIndex=0;el.setAttribute('aria-expanded',fr&&open);el.style.zIndex=i+1;el.style.transform=`translate(${g.dx*i}px,${g.y0+g.dy*i}px) scale(${g.k})`;return}
+  if(g){const fr=i===od.length-1;el.classList.remove('s2off');el.classList.toggle('s2open',fr&&open);el.tabIndex=0;el.setAttribute('aria-expanded',fr&&open);el.style.zIndex=i+1;el.style.transform=`translate(${g.dx*i}px,${g.y0+g.dy*i}px) scale(${g.k}) translate(160px,160px) perspective(1400px) rotateY(var(--ry)) translate(-160px,-160px)`;return}
   const x=st.x+st.dx*i,y=st.y+st.dy*i,up=hov===k?-28:0;last[k]={x,y};
   const fr=i===od.length-1;el.classList.remove('s2off');el.classList.toggle('s2hov',hov===k);el.classList.toggle('s2open',fr&&open);el.tabIndex=0;el.setAttribute('aria-expanded',fr&&open);
-  el.style.zIndex=i+1;el.style.transform=`translate(${x}px,${y+up}px)`;});
+  el.style.zIndex=i+1;el.style.transform=`translate(${x}px,${y+up}px) perspective(1400px) rotateY(var(--ry))`;});
  sec.classList.toggle('lit',hov!==null||pulse);}
 let pulse=false,pt;
-function set(i,user){if(i===cur&&!user)return;if(i!==cur)open=false;cur=i;sec.dataset.s=i;rolls.forEach(r=>{const w=r.querySelectorAll('b')[i];r.style.width=Math.ceil(w.getBoundingClientRect().width/(matchMedia('(max-width:1023px)').matches?1:(parseFloat(getComputedStyle(sec).getPropertyValue('--z'))||1)))+'px'});
+function set(i,user){if(i===cur&&!user)return;if(i!==cur){open=false;fl=(fl||0)+1;Object.values(C).forEach(c=>c.classList.remove('fa','fb'))}cur=i;sec.dataset.s=i;rolls.forEach(r=>{const w=r.querySelectorAll('b')[i];r.style.width=Math.ceil(w.getBoundingClientRect().width/(matchMedia('(max-width:1023px)').matches?1:(parseFloat(getComputedStyle(sec).getPropertyValue('--z'))||1)))+'px'});
  btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const b=btns[i];th.style.width=b.offsetWidth+'px';th.style.transform=`translateX(${b.offsetLeft-4}px)`;
  pulse=true;clearTimeout(pt);pt=setTimeout(()=>{pulse=false;place()},1400);place();}
 /* new cards enter from behind the front card */
@@ -2114,14 +2122,24 @@ addEventListener('resize',fit);fit();if(document.fonts)document.fonts.ready.then
 /* one orchestrated moment: when the section comes into view, step from 16GB to 48GB once */
 /* autoplay until the visitor takes over: each card takes the front slot in turn, then the memory toggles 16GB <-> 48GB and the new set does the same */
 let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,vis2=false,paused=false,step=0,tk=null;
-function tick(){clearTimeout(tk);if(!auto||!vis2)return;if(hov!==null){tk=setTimeout(tick,600);return}rot[cur]++;open=false;place();tk=setTimeout(tick,1000)}
+/* a card turns over like a real card: edge-on at 90deg, swap faces, land from the other side */
+var fl=0;function flip(el,to,cb,mid){const can=!matchMedia('(prefers-reduced-motion: reduce)').matches&&getComputedStyle(el.querySelector('.s2d')).display!=='none';
+ if(!can||open===to){open=to;mid&&mid();place();cb&&cb();return}const id=++fl;el.classList.add('fa');
+ setTimeout(()=>{if(id!==fl)return;open=to;mid&&mid();place();el.classList.remove('fa');el.classList.add('fb');void el.offsetWidth;el.classList.remove('fb');setTimeout(()=>{cb&&cb()},360)},270)}
+/* autoplay: the front card turns over to show its specs, holds, turns back, then slides to the back of the deck */
+function tick(){clearTimeout(tk);if(!auto||!vis2)return;if(hov!==null){tk=setTimeout(tick,600);return}
+ const od=seq(S[cur]),f=C[od[od.length-1]];
+ if(!open){flip(f,true);tk=setTimeout(tick,2600);return}
+ flip(f,false,null,()=>{rot[cur]++});tk=setTimeout(tick,1500)}
 /* desktop: the section pins while you scroll; the first half shows 16GB, the second half 48GB (scrolling back up returns to 16GB) */
+/* the wheel drives the memory toggle: the section pins while you scroll; the first third of the pin shows 16GB,
+   past ~40% it switches to 48GB, and scrolling back up returns to 16GB (a small dead zone stops flicker) */
 let sMem=-1;function onScr(){if(matchMedia('(max-width:1023px)').matches)return;const r=sec.getBoundingClientRect(),run=r.height-innerHeight;if(run<=0)return;
- const want=(-r.top/run)>.5?1:0;if(want===sMem)return;sMem=want;auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const p=-r.top/run;let want=sMem<0?(p>.35?1:0):sMem;if(p>.4)want=1;else if(p<.3)want=0;if(want===sMem)return;sMem=want;auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(want!==cur){rot[want]=0;open=false;hov=null;set(want)}const hn=document.getElementById('s2hint');if(hn)hn.textContent=want?'Scroll up for 16GB':'Scroll to see 48GB';if(auto&&vis2){clearTimeout(tk);tk=setTimeout(tick,1200)}}
 addEventListener('scroll',onScr,{passive:true});setTimeout(onScr,0);
 function stopAuto(){auto=false;clearTimeout(tk)}
-new IntersectionObserver(es=>es.forEach(e=>{vis2=e.isIntersecting;if(vis2)tk=setTimeout(tick,800);else{clearTimeout(tk);if(auto){hov=null;place()}}}),{threshold:.45}).observe(sec);
+new IntersectionObserver(es=>es.forEach(e=>{vis2=e.isIntersecting;clearTimeout(tk);if(vis2)tk=setTimeout(tick,800);else{clearTimeout(tk);if(auto){hov=null;place()}}}),{threshold:.45}).observe(sec);
 /* rotation keeps going while the pointer is over the deck; it only waits while a card itself is hovered */
 })();
 </script>
@@ -2846,5 +2864,36 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
 }
 </style>
 
+<script id="ripple-js">
+/* hero -> made-to-fit: one big water ripple, tied to the scroll. Rings spread from the key as the first screen
+   hands over to the second, peak at the seam, and fade once the second screen has settled. */
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const hero=document.getElementById('sx'),nx=document.getElementById('s2sec');if(!hero||!nx)return;
+const cv=document.createElement('canvas');cv.id='ripple';cv.setAttribute('aria-hidden','true');
+cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;mix-blend-mode:screen;opacity:0';
+document.body.appendChild(cv);const cx=cv.getContext('2d');let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+function frame(){
+ const hb=hero.getBoundingClientRect().bottom;          // the seam between screen 1 and 2
+ const t=Math.min(1,Math.max(0,1-(hb-H*.15)/(H*1.35))); // 0 while the hero fills the screen, 1 once the seam is past the top
+ const amp=Math.sin(Math.PI*t);
+ if(amp<.01){if(cv.style.opacity!=='0')cv.style.opacity='0';requestAnimationFrame(frame);return}
+ cv.style.opacity=amp.toFixed(3);cx.clearRect(0,0,W,H);
+ const ox=W*.5,oy=Math.max(H*.2,Math.min(H*1.05,hb)),R=Math.hypot(W,H)*1.1,gap=Math.max(70,W*.06),ph=t*gap*7+performance.now()*.02;
+ /* soft swell under the rings */
+ const g=cx.createRadialGradient(ox,oy,0,ox,oy,R*.6);g.addColorStop(0,'rgba(190,220,240,.10)');g.addColorStop(1,'rgba(190,220,240,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ for(let r=ph%gap;r<R;r+=gap){
+  const fall=Math.pow(1-r/R,1.6),a=.28*fall;if(a<.004)continue;
+  cx.lineWidth=1.2+2.4*fall;cx.strokeStyle='rgba(220,235,245,'+a.toFixed(3)+')';
+  cx.beginPath();cx.ellipse(ox,oy,r,r*.42,0,0,Math.PI*2);cx.stroke();          /* the ring, seen at a shallow angle like water */
+  cx.lineWidth=.8;cx.strokeStyle='rgba(74,190,24,'+(a*.35).toFixed(3)+')';
+  cx.beginPath();cx.ellipse(ox,oy,r+gap*.18,(r+gap*.18)*.42,0,0,Math.PI*2);cx.stroke();
+ }
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
 <script src="assets/lenis.min.js"></script><script src="assets/motion.js"></script>
 </body></html>
