@@ -4877,26 +4877,22 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
 @media (hover:none),(prefers-reduced-motion:reduce){.k2-card .k2f::after{display:none}}
 </style>
 <style id="k2-phone-stack">
-/* Phones: the model cards stack like a wallet. Full-size cards, centred, each one 88px below the one behind it,
-   so every name tab shows and the front card sits whole at the bottom. */
+/* Phones: the model cards become a still list. Small horizontal cards, one under another, no tilt, no flip, no motion. */
 @media (max-width:767px){
- #k2sec .k2-deck{height:var(--k2h,520px)!important}
- #k2sec .k2-card{transform:translate(var(--k2x,16px),calc(var(--si,0) * 88px)) scale(var(--k2s,.9))!important;
-  transition:transform .5s cubic-bezier(.23,1,.32,1),opacity .3s ease!important}
- #k2sec .k2f{background:linear-gradient(160deg,#2c2c2a,#1b1b1a)!important;justify-content:flex-start!important}
- #k2sec .k2t{order:-1;margin-top:20px}
- #k2sec .k2t .k2lc{order:2;margin-top:6px}
- #k2sec .k2l{margin:auto auto 0}
+ #k2sec .k2-deck{height:auto!important;display:flex!important;flex-direction:column;gap:12px;padding:0 24px 8px;box-sizing:border-box}
+ #k2sec .k2-card{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:88px;transform:none!important;transition:none!important;z-index:auto!important;opacity:1!important}
+ #k2sec .k2-card.k2off{display:none!important}
+ #k2sec .k2-in{position:relative!important;inset:auto!important;height:100%;transform:none!important;transition:none!important;animation:none!important}
+ #k2sec .k2f{position:relative!important;inset:auto!important;height:auto;min-height:88px;padding-block:14px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;padding:14px 16px!important;border-radius:16px!important;border-color:rgba(255,255,255,.18)!important;background:linear-gradient(160deg,#2a2a28,#1b1b1a)!important;box-shadow:none!important;filter:none!important;transform:none!important}
+ #k2sec .k2f::after{display:none}
+ #k2sec .k2l{width:48px!important;height:48px!important;flex:none;margin:0!important;order:0}
+ #k2sec .k2l img{width:100%!important;height:100%!important;object-fit:contain;filter:blur(3px);opacity:.85}
+ #k2sec .k2t{order:1;flex:1;min-width:0;margin:0!important;gap:2px!important}
+ #k2sec .k2n{height:auto!important;font-size:16px!important;line-height:20px;white-space:normal!important;overflow-wrap:anywhere}
+ #k2sec .k2lc{font-size:13px!important;order:2}
+ #k2sec .k2-tier{position:static!important;order:2;flex:none;font-size:11px!important}
 }
 </style>
-<script id="k2-phone-stack-js">
-(function(){const mq=matchMedia('(max-width:767px)');const d=document.querySelector('#k2sec .k2-deck');if(!d)return;
-function lay(){if(!mq.matches)return;const cs=[...d.querySelectorAll('.k2-card:not(.k2off)')].sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0));
- const k=Math.min(1,(innerWidth-48)/320),x=Math.round((d.clientWidth-320*k)/2);
- d.style.setProperty('--k2s',k.toFixed(3));d.style.setProperty('--k2x',x+'px');d.style.setProperty('--k2h',Math.round((cs.length-1)*88+320*k+24)+'px');
- cs.forEach((c,i)=>{if(c.style.getPropertyValue('--si')!==String(i))c.style.setProperty('--si',String(i))})}
-new MutationObserver(lay).observe(d,{subtree:true,attributes:true,attributeFilter:['class','style']});addEventListener('resize',lay);lay()})();
-</script>
 <style id="rhythm-v2">
 /* One vertical rhythm for every section headline (design check, Dec 1).
    Desktop: the headline sits 7.3vw below the section edge (140px at 1920, about 105px at 1440), the same distance
