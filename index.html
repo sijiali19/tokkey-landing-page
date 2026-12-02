@@ -1582,6 +1582,7 @@ body{background:transparent!important}
           <!-- far → near. data-z = depth in px (negative = further away) -->
           <div class="x-ly" data-z="-900" data-k="bg"><img src="assets/hero7/bg.webp" alt=""></div>
           <div class="x-ly" data-z="-880" data-k="dots"><canvas id="x-dots" width="2112" height="1188"></canvas></div>
+          <div class="hv-wrap" aria-hidden="true"><canvas id="hv-cv"></canvas></div>
           <div class="x-ly" data-z="-520" data-k="far" data-ml="0.866025,-0.500000,0.500000,0.866025,-8.804688,-74.741455"><div class="x-cp" data-phi="30.0000" data-cx="436.16" data-cy="341.97" aria-hidden="true"><img class="x-rd" src="assets/hero10/far.webp" alt="" style="width:763.0px;height:763.0px"><img class="x-kd" data-key="far" src="assets/hero10/far_dim.webp" alt="" style="left:425.0px;top:325.0px;width:136.0px;height:171.0px"><img class="x-kg" data-key="far" src="assets/hero10/far_glow.webp" alt="" style="left:425.0px;top:325.0px;width:136.0px;height:171.0px"></div><div class="x-cp" data-phi="15.0000" data-cx="401.43" data-cy="346.06" aria-hidden="true"><img class="x-rd" src="assets/hero10/far.webp" alt="" style="width:763.0px;height:763.0px"><img class="x-kd" data-key="far" src="assets/hero10/far_dim.webp" alt="" style="left:425.0px;top:325.0px;width:136.0px;height:171.0px"><img class="x-kg" data-key="far" src="assets/hero10/far_glow.webp" alt="" style="left:425.0px;top:325.0px;width:136.0px;height:171.0px"></div><div class="x-cp" data-phi="0.0000" data-cx="0.00" data-cy="0.00" aria-hidden="true"><img class="x-rd" src="assets/hero10/far.webp" alt="" style="width:763.0px;height:763.0px"><img class="x-kd" data-key="far" src="assets/hero10/far_dim.webp" alt="" style="left:425.0px;top:325.0px;width:136.0px;height:171.0px"><img class="x-kg" data-key="far" src="assets/hero10/far_glow.webp" alt="" style="left:425.0px;top:325.0px;width:136.0px;height:171.0px"></div></div>
           <div class="x-ly" data-z="0" data-k="shade"><div class="x-shade x-sh-top"></div></div>
           <h1 class="x-hl" id="x-hl" data-z="0" aria-label="Plug in. Run bigger AI.">
@@ -4740,7 +4741,7 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
         let a=.05+.07*(Math.sin(x*.006+y*.004-t*.55)*.5+.5)*(Math.sin(y*.009-x*.002+t*.38)*.5+.5)
               +.035*(Math.sin(t*1.3+seed[i])*.5+.5);
         // ring from the key, only while it is lit
-        if(lit>.02){const d=Math.hypot(x-KX,y-KY),w=d-((t*260)%1400);a+=lit*.22*Math.exp(-w*w/5200)*Math.max(0,1-d/1400);}
+        if(lit>.02){const d=Math.hypot(x-(window.__hvK?window.__hvK.x+96:KX),y-(window.__hvK?window.__hvK.y+54:KY)),w=d-((t*260)%1400);a+=lit*.22*Math.exp(-w*w/5200)*Math.max(0,1-d/1400);}
         // keep the top (headline) area quiet
         a*=Math.min(1,.35+y/700);
         if(a<.02)continue;
@@ -4752,7 +4753,7 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
   function frame(now){
     const it=INTRO?clamp((now-t0)/INTRO,0,1):1, ie=ease(it);
     if(!unfoldDone){const uf=reduce?1:easeIO(clamp((now-t0-400)/1800,0,1));unfold(uf);if(uf>=1)unfoldDone=true;}
-    const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;
+    const r=hero.getBoundingClientRect(),span=Math.max(1,hero.offsetHeight-innerHeight);
     if(unfoldDone&&(r.bottom<-40||r.top>innerHeight)){requestAnimationFrame(frame);return}   /* hero off screen: skip all layout work */
     const p=clamp(-r.top/span,0,1), pe=easeIO(p);
     mx=lerp(mx,tx,.06);my=lerp(my,ty,.06);
@@ -4783,7 +4784,7 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
     const dt=lastT?Math.min(.1,(now-lastT)/1000):.016;lastT=now;
     KEYS.forEach((K,i)=>{const tgt=clamp((p-.03-i*.03)/.16,0,1);K.lv+=(tgt-K.lv)*(1-Math.exp(-dt*5));
       K.g.forEach(e=>e.style.opacity=(K.lv*(K.k==='far'?.6:1)).toFixed(3));K.d.forEach(e=>e.style.opacity=(1-K.lv).toFixed(3))});
-    drawDots(now/1000,Math.max(...KEYS.map(K=>K.lv)));
+    drawDots(now/1000,window.__hvK?window.__hvK.lit:Math.max(...KEYS.map(K=>K.lv)));
 
     // headline: holds, then lifts and fades as the camera passes it
     const hp=clamp((p-.18)/.5,0,1);
@@ -4805,6 +4806,65 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
   const imgs=[...hero.querySelectorAll('img')];let n=0;const go=()=>{t0=performance.now();hero.classList.add('x-ready');requestAnimationFrame(frame)};
   imgs.forEach(im=>{if(im.complete)n++;else im.addEventListener('load',()=>{if(++n===imgs.length)go()},{once:true})});
   if(n===imgs.length)go();
+})();
+</script>
+<style id="hv-css">
+/* Hero video (Dec 2): the lid-open film replaces the three 3D renders. Scroll opens the lid, pushes in 2x on the key, then the key lights up */
+#sx .x-ly[data-k="far"],#sx .x-ly[data-k="laptop"],#sx .x-ly[data-k="front"],#sx .x-ly:has(.x-sh-side){display:none!important}
+#sx .hv-wrap{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.1,1)}
+#sx .hv-wrap.on{opacity:1}
+#sx .hv-wrap canvas{display:block;width:100%;height:100%}
+/* same page background as the sections below (fixed #bgfx gradient + dot grid) instead of the hero's own wave + dots */
+#sx.x10,#sx .x-pin{background:transparent!important}
+#sx .x-ly[data-k="bg"],#sx .x-ly[data-k="dots"]{display:none!important}
+/* phones: no film, just the headline and the button, centred in one screen */
+@media (max-width:767px){
+ #sx.x10{height:100svh!important}
+ #sx .hv-wrap{display:none!important}
+ #sx .x-hl{top:420px!important}
+}
+</style>
+<script id="hv-js">
+(function(){
+const hero=document.getElementById('sx'),cv=document.getElementById('hv-cv');if(!hero||!cv)return;
+const cx=cv.getContext('2d'),wrap=cv.parentNode,N=35,F=[];let loaded=0;
+for(let i=1;i<=N;i++){const im=new Image();im.decoding='async';im.onload=()=>{if(++loaded===1)wrap.classList.add('on')};im.src='assets/hv/f'+String(i).padStart(2,'0')+'.webp';F.push(im)}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const ZOOM=1;                      /* +100%: the key ends at twice its starting size */
+const FU0=.45,FV0=.64,KU=.329,KV=.658,KW=.045;   /* laptop centre, key ring centre, key width (fractions of the film frame) */
+let W,H,S,FX,K;
+function size(){W=innerWidth;H=innerHeight;S=Math.max(W/1920,H/1080);FX=0;if(W<768){S=H/1080*1.02;FX=400*S}
+  const px=Math.min(3840,Math.round(1920*S*Math.min(devicePixelRatio||1,2)));K=px/1920;cv.width=px;cv.height=Math.round(1080*K);last=''}
+let last='';addEventListener('resize',size);size();
+const toStage=(x,y)=>[(x-W/2-FX)/S+960,(y-H/2)/S+540];
+function frame(now){requestAnimationFrame(frame);
+  if(W<768)return;const r=hero.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
+  const span=hero.offsetHeight-H,p=clamp(-r.top/span,0,1);
+  const lid=RM?(p>.05?1:0):ease(clamp(p/.42,0,1));          /* 0–42%: lid opens */
+  const z=RM?(p>.4?1:0):eio(clamp((p-.36)/.44,0,1));        /* 36–80%: push in, key moves to the centre */
+  const L=RM?(p>.75?1:0):ease(clamp((p-.74)/.18,0,1));      /* 74–92%: key lights up */
+  {const fo=(1-eio(clamp((p-.88)/.12,0,1))).toFixed(3);if(cv.style.opacity!==fo)cv.style.opacity=fo}   /* last 12%: the laptop dissolves into the page background before the next section */
+  const mob=W<768,s0=mob?W/1586:S,s=s0*(1+ZOOM*z);
+  const fu=lerp(FU0,KU,z),fv=lerp(FV0,KV,z),scx=W/2,scy=lerp(mob?.62:.66,mob?.64:.68,z)*H;
+  const left=scx-fu*1920*s,top=scy-fv*1080*s;
+  const fi=lid*(N-1),i=Math.floor(fi),fr=fi-i,t=Math.round(now/50);
+  const key=[left,top,s,i,fr.toFixed(2),L>0?t:0,W,H,loaded].map(v=>typeof v==='number'?v.toFixed(1):v).join();if(key===last)return;last=key;
+  const [sl,st]=toStage(left,top),sw=1920*s/S,sh=1080*s/S;
+  cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.clearRect(0,0,cv.width,cv.height);
+  const a=F[i],b=F[Math.min(N-1,i+1)];
+  if(a&&a.complete&&a.naturalWidth)cx.drawImage(a,sl*K,st*K,sw*K,sh*K);
+  if(fr>.01&&b&&b.complete&&b.naturalWidth){cx.globalAlpha=fr;cx.drawImage(b,sl*K,st*K,sw*K,sh*K);cx.globalAlpha=1}
+  /* light: soft white bloom on the key face with a faint green edge, breathing slowly once on */
+  const [kx,ky]=toStage(left+KU*1920*s,top+KV*1080*s),kw=KW*1920*s/S;
+  window.__hvK={x:kx,y:ky,lit:L};
+  if(false&&L>.01){const br=L*(.92+.08*Math.sin(now/700));cx.globalCompositeOperation='lighter';
+    let g=cx.createRadialGradient(kx*K,ky*K,0,kx*K,ky*K,kw*.55*K);g.addColorStop(0,'rgba(255,255,255,'+(.75*br)+')');g.addColorStop(.6,'rgba(255,255,255,'+(.28*br)+')');g.addColorStop(1,'rgba(255,255,255,0)');
+    cx.fillStyle=g;cx.fillRect((kx-kw)*K,(ky-kw)*K,kw*2*K,kw*2*K);
+    g=cx.createRadialGradient(kx*K,ky*K,0,kx*K,ky*K,kw*2.6*K);g.addColorStop(0,'rgba(255,255,255,'+(.22*br)+')');g.addColorStop(.35,'rgba(74,190,24,'+(.10*br)+')');g.addColorStop(1,'rgba(74,190,24,0)');
+    cx.fillStyle=g;cx.fillRect((kx-kw*2.6)*K,(ky-kw*2.6)*K,kw*5.2*K,kw*5.2*K);cx.globalCompositeOperation='source-over'}
+}
+requestAnimationFrame(frame);
 })();
 </script>
 <script id="x10-ai">
@@ -4912,6 +4972,25 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
 @media (max-width:1023px){
  .k2-h,.lb-h,.fx-h,.c6-h,.nx-h,.s3-h,.dp-h,.ev-h,.tf-brand p{font-size:clamp(36px,4.6vw,44px)!important;line-height:1.2!important;letter-spacing:-.03em!important}
 }
+</style>
+<style id="lift-v1">
+/* Brightness pass (Dec 1): lift the darkest spots, keep the all-black look */
+.k2-h,.lb-h,.fx-h,.c6-h,.nx-h,.s3-h,.ev-h,.tf-brand p{color:#9a9a9a!important}
+.dp-h>span:not(.tk-w){color:#9a9a9a!important}
+/* One prompt: build stage */
+.lb-body{background:#121213!important;background-image:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 38%)!important}
+.lb-code{background:#0e0e0f!important}
+.lb-play,.lb-blueprint{background-color:#141414!important}
+#lbsec li:not([class]){color:#8c8c92!important}
+#lbsec dt,#lbsec small,.lb-who,.lb-meter,.lb-ready{color:#9a9a9e!important}
+/* Chat, code, automate: Mac screen */
+.fx-scr{filter:brightness(1.4) contrast(1.08)}
+#ftsec [id^="fxt"] em{color:#86868a!important}
+/* small labels and notes */
+.pi-q,.pi-clock,.pi-loop{color:#9a9a9a!important}
+#plsec small{color:#8e8e8a!important}
+.s3-note,.dp-note{color:rgba(242,242,242,.6)!important}
+.tf-bot .n{color:rgba(242,242,242,.6)!important}
 </style>
 <script src="assets/lenis.min.js"></script><script src="assets/motion.js"></script>
 </body></html>
