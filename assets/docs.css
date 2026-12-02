@@ -236,3 +236,6 @@ body.docpage,body.docpage html{background:#fff}
 .qsteps .q-run{transform-origin:left center}
 .qsteps li:hover .q-run{transform:scaleX(1.12)}
 @media (prefers-reduced-motion:reduce){.qsteps .q-arw,.qsteps .q-key,.qsteps .q-pick,.qsteps .q-run{transition:none}}
+
+/* sidebar: keep the "New to Tokkey?" card in view at the bottom of the sidebar instead of cut off below its scroll edge */
+@media (min-width:861px){.side .qs{position:sticky;bottom:0;z-index:1}}
