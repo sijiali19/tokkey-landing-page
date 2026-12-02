@@ -4816,7 +4816,9 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
 #sx .hv-wrap canvas{display:block;width:100%;height:100%}
 /* same page background as the sections below (fixed #bgfx gradient + dot grid) instead of the hero's own wave + dots */
 #sx.x10,#sx .x-pin{background:transparent!important}
-#sx .x-ly[data-k="bg"],#sx .x-ly[data-k="dots"]{display:none!important}
+#sx .x-ly[data-k="dots"]{display:none!important}
+/* keep the halftone wave texture, fading to transparent at the bottom so it runs into the next section */
+#sx .x-ly[data-k="bg"]{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.5) 80%,transparent 96%);mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.5) 80%,transparent 96%)}
 /* phones: no film, just the headline and the button, centred in one screen */
 @media (max-width:767px){
  #sx.x10{height:100svh!important}
