@@ -9,7 +9,7 @@
   cta.insertAdjacentElement('afterend',b);
   var sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Menu');
   sh.innerHTML='<div class="row"><a class="sh-brand" href="index.html" aria-label="Tokkey home"><img src="assets/nav/logo.svg" alt="Tokkey"></a><button class="x" aria-label="Close menu"></button></div>'+
-    L.map(function(l){return '<a class="big'+(here===l[0]?' on':'')+'" href="'+l[0]+'">'+l[1]+'</a>'}).join('')+'<a class="btn" href="'+(cta.getAttribute('href')||'software.html#access')+'">'+(cta.textContent.trim()||'Reserve your spot')+'</a>';
+    L.map(function(l){return '<a class="big'+(here===l[0]?' on':'')+'" href="'+l[0]+'">'+l[1]+'</a>'}).join('')+'<a class="btn" href="'+(cta.getAttribute('href')||'software.html#access')+'">'+(cta.textContent.trim()||'Reserve for $5')+'</a>';
   document.body.appendChild(sh);
   var close=function(){sh.classList.remove('open');b.setAttribute('aria-expanded','false');document.documentElement.style.overflow=''};
   b.onclick=function(){sh.classList.add('open');b.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden'};
