@@ -4836,20 +4836,22 @@ const FU0=.45,FV0=.64,KU=.329,KV=.658,KW=.045;   /* laptop centre, key ring cent
 let W,H,S,FX,K;
 function size(){W=innerWidth;H=innerHeight;S=Math.max(W/1920,H/1080);FX=0;if(W<768){S=H/1080*1.02;FX=400*S}
   const px=Math.min(3840,Math.round(1920*S*Math.min(devicePixelRatio||1,2)));K=px/1920;cv.width=px;cv.height=Math.round(1080*K);last=''}
-let last='';addEventListener('resize',size);size();
+let last='',PS=null,PL=0;addEventListener('resize',size);size();
 const toStage=(x,y)=>[(x-W/2-FX)/S+960,(y-H/2)/S+540];
 function frame(now){requestAnimationFrame(frame);
   if(W<768)return;const r=hero.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
-  const span=hero.offsetHeight-H,p=clamp(-r.top/span,0,1);
+  const span=hero.offsetHeight-H,pt=clamp(-r.top/span,0,1);
+  /* damped follow: the film glides after the scroll instead of stepping with it */
+  const dt=PL?Math.min(.1,(now-PL)/1000):.016;PL=now;PS=PS===null||RM?pt:PS+(pt-PS)*(1-Math.exp(-dt*7));if(Math.abs(pt-PS)<.0004)PS=pt;const p=PS;
   const lid=RM?(p>.05?1:0):ease(clamp(p/.42,0,1));          /* 0–42%: lid opens */
   const z=RM?(p>.4?1:0):eio(clamp((p-.36)/.44,0,1));        /* 36–80%: push in, key moves to the centre */
   const L=RM?(p>.75?1:0):ease(clamp((p-.74)/.18,0,1));      /* 74–92%: key lights up */
   {const fo=(1-eio(clamp((p-.88)/.12,0,1))).toFixed(3);if(cv.style.opacity!==fo)cv.style.opacity=fo}   /* last 12%: the laptop dissolves into the page background before the next section */
   const mob=W<768,s0=mob?W/1586:S,s=s0*(1+ZOOM*z);
-  const fu=lerp(FU0,KU,z),fv=lerp(FV0,KV,z),scx=W/2,scy=lerp(mob?.62:.66,mob?.64:.68,z)*H;
+  const fu=lerp(FU0,KU,z),fv=lerp(FV0,KV,z),scx=W/2,scy=lerp(mob?.62:.66,mob?.64:.68,z)*H+(mob?0:50);
   const left=scx-fu*1920*s,top=scy-fv*1080*s;
   const fi=lid*(N-1),i=Math.floor(fi),fr=fi-i,t=Math.round(now/50);
-  const key=[left,top,s,i,fr.toFixed(2),L>0?t:0,W,H,loaded].map(v=>typeof v==='number'?v.toFixed(1):v).join();if(key===last)return;last=key;
+  const key=[left,top,s,i,fr.toFixed(3),L>0?t:0,W,H,loaded].map(v=>typeof v==='number'?v.toFixed(1):v).join();if(key===last)return;last=key;
   const [sl,st]=toStage(left,top),sw=1920*s/S,sh=1080*s/S;
   cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.clearRect(0,0,cv.width,cv.height);
   const a=F[i],b=F[Math.min(N-1,i+1)];
