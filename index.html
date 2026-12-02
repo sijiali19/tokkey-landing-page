@@ -4868,6 +4868,14 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
 </style>
 
 
+<style id="k2-glare">
+/* Model cards: the tilt follows the pointer; a plain white light follows it too (no colour foil on these cards) */
+.k2-card .k2f::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+ background:radial-gradient(60% 60% at var(--mx,50%) var(--my,30%),rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(255,255,255,0) 70%);
+ opacity:0;transition:opacity 240ms cubic-bezier(.23,1,.32,1)}
+.k2-card:hover .k2f::after,.k2-card.k2hov .k2f::after{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){.k2-card .k2f::after{display:none}}
+</style>
 <style id="rhythm-v2">
 /* One vertical rhythm for every section headline (design check, Dec 1).
    Desktop: the headline sits 7.3vw below the section edge (140px at 1920, about 105px at 1440), the same distance
