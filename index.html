@@ -45,12 +45,12 @@
 <title>Tokkey — Own Your Intelligence</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 110 110%27%3E%3Crect width=%27110%27 height=%27110%27 rx=%2718%27/%3E%3Crect x=%2712%27 y=%2750%27 width=%2732%27 height=%2732%27 rx=%274.6%27 fill=%27white%27/%3E%3Crect x=%2754.4%27 y=%2760.2%27 width=%2732%27 height=%2732%27 rx=%2716%27 fill=%27white%27/%3E%3Crect x=%2743%27 y=%2717.8%27 width=%2755%27 height=%2732%27 rx=%274.6%27 fill=%27white%27/%3E%3Cpath%20d%3D%27M47.5317%2049.873C45.6249%2050.0358%2044.1276%2051.634%2044.1274%2053.5829C44.1274%2053.7107%2044.1334%2053.8374%2044.146%2053.9619L42.9614%2055.0156L38.9702%2050.4316L39.48%2049.8505C41.4332%2049.735%2042.9819%2048.115%2042.9819%2046.1328C42.9819%2046.0481%2042.9777%2045.9641%2042.9722%2045.8808L43.0024%2045.8466L47.5317%2049.873Z%27%20fill%3D%27white%27%2F%3E%3C/svg%3E"><meta name="description" content="Tokkey is a USB-C key that lets your Mac run bigger AI models locally. Reserve yours for a $5 deposit.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Commit Mono';src:url('fonts/CommitMono-400-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Commit Mono';src:url('fonts/CommitMono-400-Italic.otf') format('opentype');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Commit Mono';src:url('fonts/CommitMono-700-Regular.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Commit Mono';src:url('fonts/CommitMono-700-Italic.otf') format('opentype');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Geist Mono','Commit Mono',ui-monospace,monospace;src:url('fonts/CommitMono-400-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist Mono','Commit Mono',ui-monospace,monospace;src:url('fonts/CommitMono-400-Italic.otf') format('opentype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Geist Mono','Commit Mono',ui-monospace,monospace;src:url('fonts/CommitMono-700-Regular.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist Mono','Commit Mono',ui-monospace,monospace;src:url('fonts/CommitMono-700-Italic.otf') format('opentype');font-weight:700;font-style:italic;font-display:swap}
 
-:root{--g:#4ABE18;--gl:#C6F24E;--mu:#A1A1A6;--ai:linear-gradient(100deg,#FF9A62 0%,#FF5E9C 28%,#B678FF 55%,#5E9BFF 78%,#4FE3D4 100%);--mono:'Commit Mono',ui-monospace,monospace}
+:root{--g:#4ABE18;--gl:#C6F24E;--mu:#A1A1A6;--ai:linear-gradient(100deg,#FF9A62 0%,#FF5E9C 28%,#B678FF 55%,#5E9BFF 78%,#4FE3D4 100%);--mono:'Geist Mono','Commit Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}html{background:#000;scroll-behavior:auto}
 body{background:#000;color:#F5F5F7;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -627,7 +627,7 @@ footer{display:flex;justify-content:space-between;padding:28px 48px 40px;color:#
 .s3-ip img{object-position:50% 30%}
 .s3-scc:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.78));pointer-events:none}
 .s3-scc figcaption{position:absolute;left:40px;right:40px;bottom:40px;z-index:1;display:flex;flex-direction:column;gap:8px}
-.s3-scc figcaption span{font:400 13px/17px 'Roboto Mono','Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.s3-scc figcaption span{font:400 13px/17px 'Geist Mono','Commit Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .s3-scc figcaption b{font:600 24px/32px 'Inter',sans-serif;letter-spacing:-.01em;color:#fff}
 .s3-foot{position:absolute;left:179px;top:1584px;width:1562px;margin:0;font-size:13px;line-height:20px;color:#8a8a86}
 
@@ -1623,10 +1623,11 @@ body{background:transparent!important}
 </div>
 </section>
 <style id="k2-css">
+.k2-c{will-change:transform}.k2-card{will-change:transform}
 .k2-sec{--z: 1;--k2-sp: min(140px, 7.2917vw);position:relative;display:block;height:calc(1156px * var(--z));overflow:hidden;background:#000;color:#fff;line-height:normal}
 .k2-c{position:absolute;left:50%;top:calc(-7px * var(--z));width:1920px;height:1080px;transform:translate(-50%) scale(var(--z));transform-origin:top center;font-family:Geist,Inter,sans-serif}
 .k2-macro{position:absolute;left:800px;top:304px;width:1120px;height:776px;overflow:hidden}
-.k2-macro img{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 176px,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 176px,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.k2-macro img{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 176px,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 176px,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .k2-glow{position:absolute;left:1240px;top:700px;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(closest-side,#ffffff1a,#ffffff0a 45%,#fff0);mix-blend-mode:screen;opacity:0;transform:scale(.7);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .k2-sec.lit .k2-glow{opacity:1;transform:scale(1)}
 .k2-hair{position:absolute;left:664px;top:788px;width:524px;height:1px;background:#fff;opacity:.65;transform-origin:left;transition:opacity .4s}
@@ -3483,7 +3484,7 @@ html:has(.lb-game-wrap.is-full){overflow:hidden}
 
 /* tokkey.ai motion: every section title rises word by word from a mask, blocks rise from a soft blur, numbers count up */
 (function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",arguments.callee);return}const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function split(h){if(h.dataset.tkSplit)return;h.dataset.tkSplit="1";let i=0;const walk=n=>{for(const c of[...n.childNodes])if(c.nodeType===3){if(!c.textContent.trim())continue;const f=document.createDocumentFragment();for(const p of c.textContent.split(/(\s+)/)){if(!p)continue;if(/^\s+$/.test(p)){f.append(p);continue}const o=document.createElement("span");o.className="tk-w";const w=document.createElement("span");w.className="tk-wi";w.style.setProperty("--tk-i",String(i++));w.textContent=p;o.append(w);f.append(o)}c.replaceWith(f)}else if(c.nodeType===1&&!c.className&&!c.hasAttribute("aria-live")&&/^(SPAN|B|I|EM|STRONG)$/.test(c.tagName))walk(c)};walk(h)}
+function split(h){if(h.dataset.tkSplit)return;h.dataset.tkSplit="1";let i=0;const walk=n=>{for(const c of[...n.childNodes])if(c.nodeType===3){if(!c.textContent.trim())continue;const f=document.createDocumentFragment();for(const p of c.textContent.split(/(\s+)/)){if(!p)continue;if(/^\s+$/.test(p)){f.append(p);continue}const o=document.createElement("span");o.className="tk-w";const w=document.createElement("span");w.className="tk-wi";w.style.setProperty("--tk-i",String(i++));w.textContent=p;o.append(w);f.append(o)}c.replaceWith(f)}else if(c.nodeType===1&&!c.className&&!c.hasAttribute("aria-live")&&/^(SPAN|B|I|EM|STRONG)$/.test(c.tagName))walk(c)};walk(h);/* keep a trailing full stop on the same line as its word */h.querySelectorAll(".tk-w").forEach(w=>{if(!/^[.,!?;:]+$/.test(w.textContent))return;const host=(w.parentElement!==h&&!w.previousSibling&&!w.nextSibling)?w.parentElement:w;const prev=host.previousSibling;if(prev&&prev.nodeType===1&&prev.classList.contains("tk-w"))prev.querySelector(".tk-wi").append(host)})}
 function count(el){const to=parseFloat(el.dataset.tkCount),dur=parseFloat(el.dataset.tkDur||"1600"),fmt=v=>Math.round(v).toLocaleString("en-US");if(RM){el.textContent=fmt(to);return}const t0=performance.now(),st=now=>{const p=Math.min(1,(now-t0)/dur),e=p===1?1:1-Math.pow(2,-10*p);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 const heads=[...document.querySelectorAll("#lbsec [data-tk-words], .k2-h, .fx-h, .c6-h, .nx-h, .s3-h, .dp-h, .ev-h")];heads.forEach(h=>{split(h);h.classList.add("tk-words")});
 const rise=[...document.querySelectorAll("#lbsec [data-tk-reveal], #plsec [data-tk-reveal]")];rise.forEach(el=>{el.classList.add("tk-rise");const sib=[...el.parentElement.children].filter(c=>c.hasAttribute("data-tk-reveal"));el.style.setProperty("--tk-d",Math.max(0,sib.indexOf(el))*90+"ms")});
@@ -3925,7 +3926,7 @@ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(up)}},{pass
 .ev-col{display:flex;flex-direction:column;gap:24px;min-width:0}
 .ev-card{background:#0B0B0D;border:1px solid #27272B;border-radius:24px;overflow:hidden;min-width:0}
 .ev-cap{padding:clamp(28px,2.5vw,48px) clamp(24px,2.5vw,48px) clamp(16px,1.25vw,24px)}
-.ev-cap small{display:block;font:400 12px/16px 'JetBrains Mono','Geist Mono','Commit Mono',ui-monospace,monospace;letter-spacing:1.7px;color:#A1A1A6}
+.ev-cap small{display:block;font:400 12px/16px 'Geist Mono','Commit Mono',ui-monospace,monospace;letter-spacing:1.7px;color:#A1A1A6}
 .ev-cap p{margin:8px 0 0;font:400 clamp(22px,1.67vw,32px)/1.22 'Inter',sans-serif;letter-spacing:-.028em;color:#86868B;text-wrap:balance}
 .ev-cap p b{font-weight:400;color:#F2F2F2}
 .ev-card img{display:block;width:100%;height:auto;max-width:100%}
@@ -4197,8 +4198,9 @@ let acc=0,lx=null,ly=null,lt=0,last=0;
 addEventListener('pointermove',e=>{const n=performance.now();if(lx!==null&&n-lt<120)acc+=Math.hypot(e.clientX-lx,e.clientY-ly);else acc=0;lx=e.clientX;ly=e.clientY;lt=n;
  if(acc>380&&n-last>900){RP.push({x:e.clientX,y:e.clientY,t:n/1000});if(RP.length>5)RP.shift();acc=0;last=n}},{passive:true});
 function rw(x,y,t){let s=0;for(const e of RP){const a=t-e.t;if(a<0||a>4.5)continue;const d=Math.hypot(x-e.x,(y-e.y)*1.15),g=(d-a*150)/48;s+=Math.exp(-g*g)*Math.exp(-a/1.5)*(.55+.45*Math.cos(d*.045))}return Math.min(1,s)}
-let fr=0;
-function draw(now){requestAnimationFrame(draw);if(document.hidden||(fr++&1))return;
+let fr=0,scrolling=false,stT=0;addEventListener('scroll',()=>{scrolling=true;clearTimeout(stT);stT=setTimeout(()=>scrolling=false,160)},{passive:true});
+/* ambient ASCII field: ~20fps, and it holds still while the page is scrolling so scrolling stays smooth */
+function draw(now){requestAnimationFrame(draw);if(document.hidden||scrolling||(fr++%3))return;
  const heroLeft=true; /* ASCII ambient now also runs behind the hero */
  const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;if(cv.width!==(w*dpr|0)||cv.height!==(h*dpr|0)){cv.width=w*dpr|0;cv.height=h*dpr|0}
  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);if(!heroLeft)return;
@@ -4443,7 +4445,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
 .dp-vip:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(140px 60px at 0 0,rgba(120,190,255,.10),transparent 70%),radial-gradient(200px 80px at 100% 100%,rgba(255,160,80,.10),transparent 70%)}
 .dp-eb{background:#0b0b0c}
 .dp-eb:before{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05))}
-.dp-lbl{display:flex;align-items:center;gap:8px;font:500 13px/16px 'Commit Mono','Geist Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#a1a1a6}
+.dp-lbl{display:flex;align-items:center;gap:8px;font:500 13px/16px 'Geist Mono','Commit Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#a1a1a6}
 .dp-lbl i{width:7px;height:7px;border-radius:50%;background:#4ABE18;box-shadow:0 0 10px rgba(74,190,24,.7)}
 .dp-vip .dp-lbl{color:#f2f2f2}
 .dp-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
@@ -4575,7 +4577,7 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
  .fxm-track::-webkit-scrollbar{display:none}
  .fxm-card{flex:0 0 calc(100% - 32px);scroll-snap-align:start;border-radius:24px;padding:24px 20px 12px;box-sizing:border-box;
    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
- .fxm-card em{font:400 12px/16px 'Commit Mono','Geist Mono',monospace;font-style:normal;color:#4ABE18;letter-spacing:.06em}
+ .fxm-card em{font:400 12px/16px 'Geist Mono','Commit Mono',ui-monospace,monospace;font-style:normal;color:#4ABE18;letter-spacing:.06em}
  .fxm-card h3{margin:8px 0 0;font:600 24px/32px Inter,sans-serif;letter-spacing:-.02em;color:#fff}
  .fxm-card p{margin:8px 0 0;font:400 15px/22px Inter,sans-serif;color:rgba(255,255,255,.6);min-height:44px}
  .fxm-shot{margin:20px -8px 0;height:320px;border-radius:16px;background-color:#0b0b0b;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.08)}
@@ -4683,7 +4685,7 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
 .x-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:5}
 .x-cue i{width:1px;height:36px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));animation:xcue 1.8s ease-in-out infinite}
 @keyframes xcue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.x-grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.x-grain{position:absolute;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 
 /* mobile: the 16:9 frame is cropped by cover-scaling; lift the copy */
@@ -4730,7 +4732,7 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
   let lastDraw=0;
   function drawDots(t,lit){
     if(reduce&&lastDraw)return;
-    if(t-lastDraw<1/30)return;lastDraw=t;            // 30 fps is plenty for ambient motion
+    if(t-lastDraw<1/24)return;lastDraw=t;            // 30 fps is plenty for ambient motion
     cx.clearRect(0,0,2112,1188);
     for(let r=0;r<ROWS;r++){const y=r*GAP+GAP/2;
       for(let c=0;c<COLS;c++){const x=c*GAP+GAP/2,i=r*COLS+c;
@@ -4746,18 +4748,21 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
       }}
   }
 
+  let layersSettled=false;   /* layer transforms only change during the intro; after that they are left alone */
   function frame(now){
     const it=INTRO?clamp((now-t0)/INTRO,0,1):1, ie=ease(it);
     if(!unfoldDone){const uf=reduce?1:easeIO(clamp((now-t0-400)/1800,0,1));unfold(uf);if(uf>=1)unfoldDone=true;}
     const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;
+    if(unfoldDone&&(r.bottom<-40||r.top>innerHeight)){requestAnimationFrame(frame);return}   /* hero off screen: skip all layout work */
     const p=clamp(-r.top/span,0,1), pe=easeIO(p);
     mx=lerp(mx,tx,.06);my=lerp(my,ty,.06);
 
     // camera: dolly forward on scroll, slight tilt with the pointer
     // fly into the key on the Mac mini: keep it on screen while the camera pushes in
     // camera holds still on scroll (no zoom); only a slight tilt with the pointer
-    cam.style.transform=`rotateY(${mx*2.2}deg) rotateX(${-my*1.6}deg)`;
+    {const ct=`rotateY(${(mx*2.2).toFixed(2)}deg) rotateX(${(-my*1.6).toFixed(2)}deg)`;if(ct!==cam._t){cam._t=ct;cam.style.transform=ct}}   /* only touch the 3D camera when the tilt really changes */
 
+    if(!layersSettled){if(it>=1)layersSettled=true;
     layers.forEach(({el,z,k})=>{
       // compensate scale so every layer matches the Figma frame at rest
       const comp=(P-z)/P;
@@ -4772,7 +4777,7 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
       el.style.transform=`translate3d(${x}px,${y}px,${zi}px) scale(${comp})`;
       el.style.opacity=op;
       el.style.filter=blur?`blur(${blur}px)`:'none';
-    });
+    });}
 
     // key lights: scrolling powers the three Tokkeys on, one after another (smooth, time-based)
     const dt=lastT?Math.min(.1,(now-lastT)/1000):.016;lastT=now;
@@ -4785,7 +4790,7 @@ const fit=()=>{const w=st.clientWidth;if(w)bx.forEach(b=>b.style.transform='scal
     // headline sits in front of the devices (z 470), scaled back so it keeps its design size
     const Z=470,mag=P/(P-Z),oy=c=>(c-1080*.45)*(1/mag-1);   // keep each line where it was designed
     hl.style.transform=`translate3d(${-FXS}px,${oy(hl.offsetTop+hl.offsetHeight/2)-hp*90}px,${Z}px) scale(${(1/mag)*(1+hp*.08)})`;
-    hl.style.opacity=1-clamp((p-.42)/.28,0,1);
+    {const ho=String(1-clamp((p-.42)/.28,0,1));if(hl.style.opacity!==ho)hl.style.opacity=ho}
     {const dep=document.getElementById('x-dep');if(dep){const pin=hero.querySelector('.x-pin').getBoundingClientRect(),hb=hl.getBoundingClientRect();
       const o=(+hl.style.opacity)*clamp((now-t0-1300)/700,0,1);dep.style.top=(hb.bottom-pin.top+28)+'px';dep.style.opacity=o.toFixed(3);dep.style.pointerEvents=o>.5?'auto':'none';}}
 
@@ -4827,6 +4832,7 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
 </body></html>
 
 <style id="hero-tune">
+#sx .x-ly{will-change:transform}#sx .x-pin{contain:paint}
 #sx .x-ai{position:relative}
 #sx .x-ai .x-ai-o{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;line-height:inherit;color:#fff;-webkit-text-fill-color:#fff;opacity:0;pointer-events:none}
 #sx .x-ai.cy{color:transparent;-webkit-text-fill-color:transparent}
@@ -4862,6 +4868,19 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
 </style>
 
 
+<style id="rhythm-v2">
+/* One vertical rhythm for every section headline (design check, Dec 1).
+   Desktop: the headline sits 7.3vw below the section edge (140px at 1920, about 105px at 1440), the same distance
+   the scaled sections (k2, features, made-to-fit, pay once) already use. Phones: 80px. Sections end on the same step. */
+@media (min-width:1024px){
+ .lb-sec,#plsec,#dpsec,#glsec{padding-top:max(80px,7.3vw)!important;padding-bottom:max(64px,6.25vw)!important}
+}
+@media (max-width:1023px){
+ .lb-sec,#plsec,#dpsec,#glsec{padding-top:80px!important;padding-bottom:80px!important}
+ #ftsec .fx-c{padding-top:80px!important}
+ #clsec .c6-c{padding-top:80px!important}
+ .dp-h{font-size:32px!important;line-height:39px!important}
+}
+</style>
 <script src="assets/lenis.min.js"></script><script src="assets/motion.js"></script>
-</body></html>
 </body></html>
