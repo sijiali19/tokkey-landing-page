@@ -223,3 +223,16 @@ body.docpage,body.docpage html{background:#fff}
 @media (max-width:860px){.feat .fimg{aspect-ratio:16/10}.feat .ftxt{padding:16px}}
 
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #4ABE18;outline-offset:2px}
+
+/* quickstart illustrations: quiet line drawings; each one makes a small move when its card is hovered */
+.qsteps .qi{display:block;width:100%;max-width:200px;height:auto;margin:20px 0 8px;overflow:visible}
+.qsteps small{min-height:36px}
+.qsteps li{transition:border-color 200ms cubic-bezier(.23,1,.32,1),background-color 200ms cubic-bezier(.23,1,.32,1)}
+.qsteps li:hover{border-color:rgba(255,255,255,.28)}
+.qsteps .q-arw,.qsteps .q-key,.qsteps .q-pick,.qsteps .q-run{transition:transform 240ms cubic-bezier(.23,1,.32,1);transform-box:fill-box}
+.qsteps li:hover .q-arw{transform:translateY(3px)}
+.qsteps li:hover .q-key{transform:translateX(-4px)}
+.qsteps li:hover .q-pick{transform:translateY(-3px)}
+.qsteps .q-run{transform-origin:left center}
+.qsteps li:hover .q-run{transform:scaleX(1.12)}
+@media (prefers-reduced-motion:reduce){.qsteps .q-arw,.qsteps .q-key,.qsteps .q-pick,.qsteps .q-run{transition:none}}
