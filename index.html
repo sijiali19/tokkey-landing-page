@@ -4876,6 +4876,27 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
 .k2-card:hover .k2f::after,.k2-card.k2hov .k2f::after{opacity:1}
 @media (hover:none),(prefers-reduced-motion:reduce){.k2-card .k2f::after{display:none}}
 </style>
+<style id="k2-phone-stack">
+/* Phones: the model cards stack like a wallet. Full-size cards, centred, each one 88px below the one behind it,
+   so every name tab shows and the front card sits whole at the bottom. */
+@media (max-width:767px){
+ #k2sec .k2-deck{height:var(--k2h,520px)!important}
+ #k2sec .k2-card{transform:translate(var(--k2x,16px),calc(var(--si,0) * 88px)) scale(var(--k2s,.9))!important;
+  transition:transform .5s cubic-bezier(.23,1,.32,1),opacity .3s ease!important}
+ #k2sec .k2f{background:linear-gradient(160deg,#2c2c2a,#1b1b1a)!important;justify-content:flex-start!important}
+ #k2sec .k2t{order:-1;margin-top:20px}
+ #k2sec .k2t .k2lc{order:2;margin-top:6px}
+ #k2sec .k2l{margin:auto auto 0}
+}
+</style>
+<script id="k2-phone-stack-js">
+(function(){const mq=matchMedia('(max-width:767px)');const d=document.querySelector('#k2sec .k2-deck');if(!d)return;
+function lay(){if(!mq.matches)return;const cs=[...d.querySelectorAll('.k2-card:not(.k2off)')].sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0));
+ const k=Math.min(1,(innerWidth-48)/320),x=Math.round((d.clientWidth-320*k)/2);
+ d.style.setProperty('--k2s',k.toFixed(3));d.style.setProperty('--k2x',x+'px');d.style.setProperty('--k2h',Math.round((cs.length-1)*88+320*k+24)+'px');
+ cs.forEach((c,i)=>{if(c.style.getPropertyValue('--si')!==String(i))c.style.setProperty('--si',String(i))})}
+new MutationObserver(lay).observe(d,{subtree:true,attributes:true,attributeFilter:['class','style']});addEventListener('resize',lay);lay()})();
+</script>
 <style id="rhythm-v2">
 /* One vertical rhythm for every section headline (design check, Dec 1).
    Desktop: the headline sits 7.3vw below the section edge (140px at 1920, about 105px at 1440), the same distance
