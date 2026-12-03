@@ -3790,6 +3790,67 @@ if(this.jamAt){const pk=this.pts[3],x0=pk.x-pk.w*.46,x1=pk.x+pk.w*.46,y=this.jam
 
 
 
+<section class="lc-sec" id="lcHow" aria-label="How Tokkey works and its specs"><div class="lc-w">
+ <h2 class="lc-h"><b>How it works.</b> Bigger models on the Mac you already have.</h2>
+ <p class="lc-lead">A large model is mostly parts it isn't using right now. Tokkey keeps the whole model on its own fast storage and hands your Mac only the parts the next word needs. Your Mac still does the computing, so nothing leaves it.</p>
+ <ol class="lc-steps">
+  <li><span class="lc-mono">01</span><b>Stored on Tokkey</b><p>The full model sits on Tokkey's flash, not in your Mac's memory.</p></li>
+  <li><span class="lc-mono">02</span><b>Loaded as needed</b><p>Only the layers and experts in use move into memory, then make room for the next ones.</p></li>
+  <li><span class="lc-mono">03</span><b>Computed on your Mac</b><p>Your Mac's GPU does the math. Offline, private, no per-token bill.</p></li>
+ </ol>
+ <div class="lc-mem" role="img" aria-label="Qwen3.6 35B needs about 21 GB of memory on its own, about 7 GB with Tokkey. A 16 GB Mac has about 11 GB free for models.">
+  <div class="lc-mem-row"><span>Qwen3.6 35B, Mac alone</span><div class="lc-track"><i style="width:84%"></i><b class="cap" style="left:46%"></b></div><em>~21 GB</em></div>
+  <div class="lc-mem-row"><span>Qwen3.6 35B, with Tokkey</span><div class="lc-track"><i class="g" style="width:28%"></i><b class="cap" style="left:46%"></b></div><em>~7 GB</em></div>
+  <small>Red line: memory a 16 GB Mac can give a model (~11.5 GB). Estimates, to be replaced by measured numbers.</small>
+ </div>
+ <div class="lc-spec">
+  <figure class="lc-draw" style="margin:0"><svg class="lx-svg" viewBox="0 0 640 500" role="img" aria-labelledby="lxT"><title id="lxT">Exploded line drawing of Tokkey: glass window, coil board, flash and controller board, aluminium shell. 22 by 22 by 14 millimetres.</title>
+<defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L7 4L0 7" fill="none" stroke="#111110" stroke-width="1.2"/></marker></defs>
+<line x1="145.2" y1="332.8" x2="145.2" y2="73.6" stroke="#9A9A96" stroke-width=".8" stroke-dasharray="3 4"/>
+<line x1="294.8" y1="332.8" x2="294.8" y2="73.6" stroke="#9A9A96" stroke-width=".8" stroke-dasharray="3 4"/>
+<line x1="220.0" y1="376.0" x2="220.0" y2="116.8" stroke="#9A9A96" stroke-width=".8" stroke-dasharray="3 4"/>
+<g class="" stroke="#111110" stroke-width="1.2" stroke-linejoin="round"><polygon points="311.5,332.8 220.0,385.6 220.0,452.8 311.5,400.0" fill="#E9E9E6"/><polygon points="128.5,332.8 220.0,385.6 220.0,452.8 128.5,400.0" fill="#F1F1EE"/><polygon points="220.0,280.0 311.5,332.8 220.0,385.6 128.5,332.8" fill="#fff"/><polygon points="220.0,289.6 294.8,332.8 220.0,376.0 145.2,332.8" fill="#F6F6F3" stroke-width=".8"/><polygon points="279.0,391.8 252.4,407.2 252.4,395.7 279.0,380.3" fill="#111110" stroke="none"/></g>
+<g class="" stroke="#111110" stroke-width="1.2" stroke-linejoin="round"><polygon points="294.8,249.3 220.0,292.5 220.0,299.2 294.8,256.0" fill="#E9E9E6"/><polygon points="145.2,249.3 220.0,292.5 220.0,299.2 145.2,256.0" fill="#F1F1EE"/><polygon points="220.0,206.1 294.8,249.3 220.0,292.5 145.2,249.3" fill="#fff"/><g stroke="#111110" stroke-width="0.9" stroke-linejoin="round"><polygon points="244.9,222.4 220.0,236.8 220.0,244.5 244.9,230.1" fill="#E9E9E6"/><polygon points="195.1,222.4 220.0,236.8 220.0,244.5 195.1,230.1" fill="#F1F1EE"/><polygon points="220.0,208.0 244.9,222.4 220.0,236.8 195.1,222.4" fill="#fff"/></g><g stroke="#111110" stroke-width="0.9" stroke-linejoin="round"><polygon points="278.2,241.6 257.4,253.6 257.4,261.3 278.2,249.3" fill="#E9E9E6"/><polygon points="232.5,239.2 257.4,253.6 257.4,261.3 232.5,246.9" fill="#F1F1EE"/><polygon points="253.3,227.2 278.2,241.6 257.4,253.6 232.5,239.2" fill="#fff"/></g><g stroke="#111110" stroke-width="0.9" stroke-linejoin="round"><polygon points="244.9,262.7 220.0,277.1 220.0,282.9 244.9,268.5" fill="#E9E9E6"/><polygon points="161.8,243.5 220.0,277.1 220.0,282.9 161.8,249.3" fill="#F1F1EE"/><polygon points="186.7,229.1 244.9,262.7 220.0,277.1 161.8,243.5" fill="#fff"/></g></g>
+<g class="" stroke="#111110" stroke-width="1.2" stroke-linejoin="round"><polygon points="294.8,154.2 220.0,197.4 220.0,203.2 294.8,160.0" fill="#E9E9E6"/><polygon points="145.2,154.2 220.0,197.4 220.0,203.2 145.2,160.0" fill="#F1F1EE"/><polygon points="220.0,111.0 294.8,154.2 220.0,197.4 145.2,154.2" fill="#fff"/><ellipse cx="220.0" cy="154.2" rx="44.1" ry="25.5" fill="none" stroke-width=".9"/><ellipse cx="220.0" cy="154.2" rx="32.9" ry="19.0" fill="none" stroke-width=".9"/><ellipse cx="220.0" cy="154.2" rx="22.3" ry="12.9" fill="none" stroke-width=".9"/><ellipse cx="220.0" cy="154.2" rx="11.8" ry="6.8" fill="none" stroke-width=".9"/><ellipse cx="220.0" cy="154.2" rx="3.5" ry="2.0" fill="#4ABE18" stroke="none"/></g>
+<g class="" stroke="#111110" stroke-width="1.2" stroke-linejoin="round"><polygon points="303.1,65.9 220.0,113.9 220.0,121.6 303.1,73.6" fill="#E9E9E6"/><polygon points="136.9,65.9 220.0,113.9 220.0,121.6 136.9,73.6" fill="#F1F1EE"/><polygon points="220.0,17.9 303.1,65.9 220.0,113.9 136.9,65.9" fill="rgba(255,255,255,.55)"/><polyline points="207.5,34.7 232.5,34.7" fill="none" stroke-width=".8"/></g>
+<path d="M226.0 419.2H418" stroke="#111110" stroke-width=".8" fill="none"/><circle cx="226.0" cy="419.2" r="2.2" fill="#111110"/>
+<text x="430" y="416.2" class="xl">Aluminium shell</text><text x="430" y="433.2" class="xs">USB-C plug on the side</text>
+<path d="M226.0 295.8H418" stroke="#111110" stroke-width=".8" fill="none"/><circle cx="226.0" cy="295.8" r="2.2" fill="#111110"/>
+<text x="430" y="292.8" class="xl">Flash and controller</text><text x="430" y="309.8" class="xs">Model storage, fast USB-C link</text>
+<path d="M226.0 200.3H418" stroke="#111110" stroke-width=".8" fill="none"/><circle cx="226.0" cy="200.3" r="2.2" fill="#111110"/>
+<text x="430" y="197.3" class="xl">Coil board</text><text x="430" y="214.3" class="xs">Status light and touch ring</text>
+<path d="M226.0 117.8H418" stroke="#111110" stroke-width=".8" fill="none"/><circle cx="226.0" cy="117.8" r="2.2" fill="#111110"/>
+<text x="430" y="114.8" class="xl">Glass window</text><text x="430" y="131.8" class="xs">Shows the coil and status light</text>
+<line x1="128.5" y1="400.0" x2="118.5" y2="418.0" stroke="#9A9A96" stroke-width=".7"/><line x1="220.0" y1="452.8" x2="210.0" y2="470.8" stroke="#9A9A96" stroke-width=".7"/><line x1="118.5" y1="418.0" x2="210.0" y2="470.8" stroke="#111110" stroke-width=".9" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="150.3" y="462.4" class="xd" text-anchor="middle">22 mm</text>
+<line x1="220.0" y1="452.8" x2="230.0" y2="470.8" stroke="#9A9A96" stroke-width=".7"/><line x1="311.5" y1="400.0" x2="321.5" y2="418.0" stroke="#9A9A96" stroke-width=".7"/><line x1="230.0" y1="470.8" x2="321.5" y2="418.0" stroke="#111110" stroke-width=".9" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="291.7" y="462.4" class="xd" text-anchor="middle">22 mm</text>
+<line x1="128.5" y1="400.0" x2="102.5" y2="400.0" stroke="#9A9A96" stroke-width=".7"/><line x1="128.5" y1="332.8" x2="102.5" y2="332.8" stroke="#9A9A96" stroke-width=".7"/><line x1="102.5" y1="400.0" x2="102.5" y2="332.8" stroke="#111110" stroke-width=".9" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="96.5" y="370.4" class="xd" text-anchor="end">14 mm</text></svg></figure>
+  <div>
+   <p class="lc-mono" style="margin:0 0 16px">SPECS <span class="lc-tag">MOCK DATA</span></p>
+   <dl class="lc-dl">
+    <div><dt>Size</dt><dd>22 × 22 × 14 mm<small>About the size of a sugar cube</small></dd></div>
+    <div><dt>Weight</dt><dd>11 g</dd></div>
+    <div><dt>Storage</dt><dd>256 GB flash<small>Room for several large models</small></dd></div>
+    <div><dt>Connection</dt><dd>USB-C, 10 Gb/s<small>Powered by your Mac, no cable or charger</small></dd></div>
+    <div><dt>Works with</dt><dd>Macs with Apple silicon<small>M1 or later, macOS 14 or later</small></dd></div>
+    <div><dt>Runs</dt><dd>Open-weight models up to 122B<small>Qwen, gpt-oss, Llama, MiniCPM and more</small></dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+<section class="lc-sec" id="lcRun" aria-label="Can my Mac run it" style="padding-top:0"><div class="lc-w">
+ <h2 class="lc-h"><b>Can my Mac run it?</b> Pick your memory.</h2>
+ <p class="lc-lead">See which models run on your Mac today, and which ones Tokkey adds. If a model already fits, you don't need Tokkey for it.</p>
+ <div class="lc-run">
+  <div class="lc-ctl">
+   <span class="lc-mono">YOUR MAC'S MEMORY</span>
+   <div class="lc-seg" id="lcMem" role="group" aria-label="Your Mac's memory"></div>
+   <p class="lc-sum" id="lcSum" aria-live="polite"></p>
+  </div>
+  <table class="lc-tbl"><thead><tr><th>Model</th><th>Mac alone</th><th>With Tokkey</th><th>Memory needed</th></tr></thead><tbody id="lcRows"></tbody></table>
+  <div class="lc-key"><span class="lc-v ok"><i></i>Runs on your Mac</span><span class="lc-v tk"><i></i>Runs with Tokkey</span><span class="lc-v no"><i></i>Too big</span><span class="lc-tag" style="margin-left:auto">MOCK DATA · ESTIMATES</span></div>
+ </div>
+ <p class="lc-note">Speeds are mock estimates for layout only (4-bit models, base chip for the memory size). Measured numbers and the test setup will replace them.</p>
+</div></section>
 <section class="s3-sec" id="s3sec" aria-label="Cost compare">
 <div class="s3-c">
   <div class="s3-bg"><img src="assets/aurora.jpg" alt="" loading="lazy"></div>
@@ -3828,6 +3889,17 @@ if(this.jamAt){const pk=this.pts[3],x0=pk.x-pk.w*.46,x1=pk.x+pk.w*.46,y=this.jam
 sc.addEventListener('scroll',()=>{const c=[...sc.children],x=sc.scrollLeft;let b=0,bd=1e9;c.forEach((e,i)=>{const dd=Math.abs(e.offsetLeft-sc.offsetLeft-24-x);if(dd<bd){bd=dd;b=i}});if(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4)b=c.length-1;ds.forEach((e,i)=>e.classList.toggle('on',i===b))},{passive:true})})();</script>
 </div>
 </section>
+<section class="lc-sec" id="lcFaq" aria-label="Questions"><div class="lc-w lc-faq">
+ <h2 class="lc-h"><b>Questions.</b> Straight answers.</h2>
+ <div>
+  <details class="lc-q" open><summary>What does Tokkey actually do?</summary><p>It's a USB-C key with fast flash storage and the Tokkey app. The model lives on the key, and the app moves only the parts in use into your Mac's memory. That lets a 16 GB Mac run models that normally need 32 GB or more.</p></details>
+  <details class="lc-q"><summary>Why not just use Ollama? It's free.</summary><p>Use it if your model fits. Ollama is great software, but it needs the whole model in your Mac's memory. Tokkey is for the models that don't fit. It's hardware plus an app, and it can serve models to the tools you already use through a local API.</p></details>
+  <details class="lc-q"><summary>My Mac already runs gpt-oss 20B. Do I need Tokkey?</summary><p>Not for that model. On a 24 GB Mac it already fits, and Tokkey won't make it faster. Tokkey matters when you want the next size up, such as 35B on 16 GB or 120B on 48 GB.</p></details>
+  <details class="lc-q"><summary>Is it slower than running in memory?</summary><p>A little, for models that would fit anyway. For models that don't fit, the choice is between running on Tokkey or not running at all. See the table above for estimates.</p></details>
+  <details class="lc-q"><summary>Does anything go to the cloud?</summary><p>No. Models run on your Mac. Cloud models are optional and only used when you allow them, with the context you choose.</p></details>
+  <details class="lc-q"><summary>Is the $5 deposit refundable?</summary><p>See the reservation page for the full deposit terms.</p></details>
+ </div>
+</div></section>
 <section class="dp-sec" id="dpsec" aria-label="Pay a $5 deposit to lock the VIP price">
   <div class="dp-c">
     <h2 class="dp-h"><b>Pay a $5 deposit.</b> <span>Lock the VIP price of $129<i>.</i></span></h2>
@@ -4910,6 +4982,93 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
 #s3sec .s3-foot,#s3sec .s3-note,#s3sec small{color:#5C5C58!important}
 @media (max-width:1023px){#s3sec{margin-top:0!important}}
 </style>
+<style id="lc-css">
+/* Light chapter additions: how it works + specs, can my Mac run it, FAQ. Mock data throughout, marked on the page. */
+.lc-sec{background:#F4F4F2;color:#111110;padding:max(80px,7.3vw) 0 max(64px,6.25vw)}
+.lc-w{width:min(81.4vw,1563px);margin:0 auto}
+@media (max-width:1023px){.lc-sec{padding:80px 0}.lc-w{width:calc(100% - 48px)}}
+.lc-h{margin:0 0 clamp(16px,1.6vw,28px);font:300 clamp(32px,3.26vw,62.638px)/1.22 'Geist','Inter',sans-serif;letter-spacing:-.03em;color:#9A9A96;max-width:22ch}
+.lc-h b{font-weight:600;color:#111110}
+.lc-lead{margin:0 0 clamp(32px,3.3vw,56px);font:400 clamp(16px,1.25vw,22px)/1.5 'Geist','Inter',sans-serif;color:#5C5C58;max-width:52ch}
+.lc-mono{font:500 12px/16px 'Geist Mono',ui-monospace,monospace;letter-spacing:.04em;color:#5C5C58}
+.lc-note{margin-top:20px;font:400 13px/18px 'Geist','Inter',sans-serif;color:#8A8A86}
+.lc-tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;border:1px dashed #B0B0AC;font:500 11px/1 'Geist Mono',monospace;color:#5C5C58;vertical-align:middle;margin-left:10px;letter-spacing:.02em}
+/* how it works */
+.lc-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 16px;padding:0;list-style:none}
+.lc-steps li{background:#fff;border:1px solid #E2E2DE;border-radius:20px;padding:28px 28px 30px}
+.lc-steps b{display:block;margin:14px 0 8px;font:600 clamp(18px,1.4vw,24px)/1.25 'Geist','Inter',sans-serif;color:#111110}
+.lc-steps p{margin:0;font:400 15px/22px 'Geist','Inter',sans-serif;color:#5C5C58}
+.lc-mem{background:#fff;border:1px solid #E2E2DE;border-radius:20px;padding:24px 28px}
+.lc-mem-row{display:grid;grid-template-columns:200px 1fr 90px;align-items:center;gap:16px;padding:10px 0}
+.lc-mem-row span{font:500 14px/20px 'Geist','Inter',sans-serif;color:#111110}
+.lc-mem-row em{font:500 13px/1 'Geist Mono',monospace;font-style:normal;color:#5C5C58;text-align:right}
+.lc-track{position:relative;height:14px;border-radius:7px;background:#EDEDEA;overflow:hidden}
+.lc-track i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:#111110}
+.lc-track i.g{background:#4ABE18}
+.lc-track .cap{position:absolute;top:-4px;bottom:-4px;width:2px;background:#F83830}
+.lc-mem small{display:block;margin-top:6px;font:400 13px/18px 'Geist','Inter',sans-serif;color:#8A8A86}
+@media (max-width:767px){.lc-steps{grid-template-columns:1fr}.lc-mem-row{grid-template-columns:1fr 70px}.lc-mem-row .lc-track{grid-column:1/-1;grid-row:2}}
+/* specs */
+.lc-spec{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,3vw,56px);align-items:center;margin-top:clamp(56px,5.5vw,96px)}
+.lc-draw{background:#fff;border:1px solid #E2E2DE;border-radius:24px;padding:clamp(16px,2vw,32px)}
+.lx-svg{display:block;width:100%;height:auto}
+.lx-svg .xl{font:600 15px 'Geist','Inter',sans-serif;fill:#111110}.lx-svg .xs{font:400 12px 'Geist','Inter',sans-serif;fill:#5C5C58}.lx-svg .xd{font:500 12px 'Geist Mono',monospace;fill:#111110}
+.lc-dl{margin:0}
+.lc-dl div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-top:1px solid #DADAD6}
+.lc-dl div:last-child{border-bottom:1px solid #DADAD6}
+.lc-dl dt{font:500 12px/22px 'Geist Mono',monospace;letter-spacing:.04em;color:#5C5C58;text-transform:uppercase}
+.lc-dl dd{margin:0;font:500 17px/22px 'Geist','Inter',sans-serif;color:#111110}
+.lc-dl dd small{display:block;font-weight:400;font-size:14px;color:#8A8A86}
+@media (max-width:1023px){.lc-spec{grid-template-columns:1fr}}
+@media (max-width:767px){.lx-svg .xs{display:none}.lx-svg .xl{font-size:21px}.lx-svg .xd{font-size:18px}}
+@media (max-width:767px){.lc-dl div{grid-template-columns:1fr;gap:2px}}
+/* can it run */
+.lc-run{background:#fff;border:1px solid #E2E2DE;border-radius:24px;overflow:hidden}
+.lc-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px 24px;border-bottom:1px solid #E2E2DE;background:#FAFAF8}
+.lc-seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.lc-seg button{height:36px;padding:0 14px;border-radius:999px;border:1px solid #DADAD6;background:#fff;font:500 14px/1 'Geist','Inter',sans-serif;color:#111110;cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),border-color 160ms cubic-bezier(.23,1,.32,1)}
+.lc-seg button:hover{border-color:#B0B0AC}
+.lc-seg button[aria-pressed="true"]{background:#111110;border-color:#111110;color:#fff}
+.lc-seg button:focus-visible{outline:2px solid #4ABE18;outline-offset:2px}
+.lc-sum{margin-left:auto;font:400 14px/20px 'Geist','Inter',sans-serif;color:#5C5C58}
+.lc-sum b{color:#111110;font-weight:600}
+.lc-tbl{width:100%;border-collapse:collapse}
+.lc-tbl th{text-align:left;font:500 12px/16px 'Geist Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#8A8A86;padding:14px 24px;border-bottom:1px solid #E2E2DE}
+.lc-tbl td{padding:16px 24px;border-bottom:1px solid #EDEDEA;vertical-align:middle;font:400 14px/20px 'Geist','Inter',sans-serif;color:#5C5C58}
+.lc-tbl tr:last-child td{border-bottom:0}
+.lc-tbl td.m b{display:block;font:600 16px/22px 'Geist','Inter',sans-serif;color:#111110}
+.lc-v{display:inline-flex;align-items:center;gap:8px;font:500 14px/20px 'Geist','Inter',sans-serif;color:#111110;white-space:nowrap}
+.lc-v i{width:8px;height:8px;border-radius:50%;background:#B0B0AC;flex:none}
+.lc-v.ok i{background:#111110}.lc-v.tk i{background:#4ABE18}.lc-v.no{color:#8A8A86}.lc-v.no i{background:transparent;border:1.5px solid #B0B0AC}
+.lc-v small{color:#8A8A86;font:400 13px/1 'Geist Mono',monospace}
+.lc-bar{position:relative;height:8px;min-width:120px;border-radius:4px;background:#EDEDEA}
+.lc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#111110}
+.lc-bar i.g{background:#4ABE18}
+.lc-bar .cap{position:absolute;top:-4px;bottom:-4px;width:2px;background:#111110;opacity:.35}
+.lc-key{display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 24px;border-top:1px solid #E2E2DE;background:#FAFAF8}
+@media (max-width:767px){
+ .lc-sum{margin-left:0;width:100%}
+ .lc-tbl thead{display:none}
+ .lc-tbl tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:16px 20px;border-bottom:1px solid #EDEDEA}
+ .lc-tbl td{padding:0;border:0}
+ .lc-tbl td.m{grid-column:1/-1}.lc-tbl td.b{grid-column:1/-1}
+ .lc-tbl td[data-l]::before{content:attr(data-l);display:block;font:500 11px/16px 'Geist Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#8A8A86;margin-bottom:4px}
+}
+/* faq */
+.lc-faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(24px,4vw,80px);align-items:start}
+.lc-faq .lc-h{position:sticky;top:120px}
+.lc-q{border-top:1px solid #DADAD6}.lc-q:last-child{border-bottom:1px solid #DADAD6}
+.lc-q summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;cursor:pointer;list-style:none;font:500 clamp(17px,1.25vw,21px)/1.35 'Geist','Inter',sans-serif;color:#111110}
+.lc-q summary::-webkit-details-marker{display:none}
+.lc-q summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(#111110,#111110) center/12px 1.5px no-repeat,linear-gradient(#111110,#111110) center/1.5px 12px no-repeat;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.lc-q[open] summary::after{transform:rotate(45deg)}
+.lc-q summary:focus-visible{outline:2px solid #4ABE18;outline-offset:4px;border-radius:4px}
+.lc-q p{margin:0 0 24px;max-width:62ch;font:400 16px/1.6 'Geist','Inter',sans-serif;color:#5C5C58}
+@media (max-width:1023px){.lc-faq{grid-template-columns:1fr}.lc-faq .lc-h{position:static}}
+@media (prefers-reduced-motion:reduce){.lc-seg button,.lc-q summary::after{transition:none}}
+/* chapter seams */
+#s3sec{margin-top:0!important}
+</style>
 <style id="rhythm-v2">
 /* One vertical rhythm for every section headline (design check, Dec 1).
    Desktop: the headline sits 7.3vw below the section edge (140px at 1920, about 105px at 1440), the same distance
@@ -4930,5 +5089,36 @@ new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();run(
  .k2-h,.lb-h,.fx-h,.c6-h,.nx-h,.s3-h,.dp-h,.ev-h,.tf-brand p{font-size:clamp(36px,4.6vw,44px)!important;line-height:1.2!important;letter-spacing:-.03em!important}
 }
 </style>
+<script id="lc-js">
+/* Can my Mac run it: mock model list and a simple fit estimate. Replace MODELS and est() with measured data. */
+(function(){
+const MEM=[8,16,24,32,48,64],MODELS=[
+ {n:'Qwen3.5 9B',d:'Dense, 9B',gb:6,act:6},
+ {n:'gpt-oss 20B',d:'Mixture of experts, 21B',gb:13,act:2.4},
+ {n:'Gemma 3 27B',d:'Dense, 27B',gb:17,act:17},
+ {n:'Qwen3.6 35B-A3B',d:'Mixture of experts, 35B',gb:21,act:2},
+ {n:'Llama 3.3 70B',d:'Dense, 70B',gb:42,act:42},
+ {n:'gpt-oss 120B',d:'Mixture of experts, 117B',gb:65,act:3.2},
+ {n:'Qwen3.5 122B-A10B',d:'Mixture of experts, 122B',gb:70,act:6.5}];
+const bw=m=>m>=64?400:m>=32?273:120;            // GB/s, mock
+const usable=m=>m*0.72;                          // memory a model can use
+function est(md,m){const u=usable(m),moe=md.act<md.gb;
+ const alone=md.gb<=u?Math.round(Math.min(70,bw(m)/md.act*0.95)):0;
+ const res=moe?md.gb*0.3+1.5:md.gb*0.6;         // what has to stay in memory with Tokkey
+ const tk=res<=u?Math.max(2,Math.round(Math.min(60,(moe?bw(m)/md.act*0.3:bw(m)/md.gb*0.4)))):0;
+ return {alone,tk,res:Math.min(md.gb,res),u}}
+let mem=16;const seg=document.getElementById('lcMem'),rows=document.getElementById('lcRows'),sum=document.getElementById('lcSum');if(!seg)return;
+seg.innerHTML=MEM.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===mem}">${m} GB</button>`).join('');
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mem=+b.dataset.m;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+function v(cls,t,s){return `<span class="lc-v ${cls}"><i></i>${t}${s?` <small>${s}</small>`:''}</span>`}
+function draw(){let a=0,t=0;const max=72;
+ rows.innerHTML=MODELS.map(md=>{const e=est(md,mem);if(e.alone)a++;if(e.alone||e.tk)t++;
+  const al=e.alone?v('ok','Runs',`~${e.alone} tok/s`):v('no','Too big');
+  const tk=e.alone?v('ok','Already fits',''):e.tk?v('tk','Runs',`~${e.tk} tok/s`):v('no','Too big');
+  const need=e.alone?md.gb:e.tk?e.res:md.gb,g=!e.alone&&e.tk;
+  return `<tr><td class="m"><b>${md.n}</b>${md.d}, ~${md.gb} GB</td><td data-l="Mac alone">${al}</td><td data-l="With Tokkey">${tk}</td><td class="b" data-l="Memory needed"><div class="lc-bar" title="${need.toFixed(0)} GB of ${e.u.toFixed(0)} GB"><i class="${g?'g':''}" style="width:${Math.min(100,need/max*100)}%"></i><b class="cap" style="left:${Math.min(100,e.u/max*100)}%"></b></div></td></tr>`}).join('');
+ sum.innerHTML=`With <b>${mem} GB</b>: <b>${a}</b> of ${MODELS.length} run on your Mac alone, <b>${t}</b> with Tokkey.`}
+draw()})();
+</script>
 <script src="assets/lenis.min.js"></script><script src="assets/motion.js"></script>
 </body></html>
